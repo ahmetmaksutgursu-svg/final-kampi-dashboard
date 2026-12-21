@@ -1,0 +1,3305 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Harran Üniversitesi Bilgisayar Mühendisliği 2. sınıf 28 günlük final hazırlık programı, çalışma sayacı, NYP C++ ödev haritası ve Mesleki Yabancı Dil laboratuvarı.">
+<title>Final Kampı — Maksut</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Console (deal: manual, console: graphite) · redesign: full · scope: app · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · cut gradients, card-in-card nesting, emoji icons, pulsing dots and tracked-caps eyebrows to commit fully to Console's hairline instrument material */
+
+:root {
+  /* Console (Graphite) Palette — OKLCH */
+  --color-paper: oklch(17% 0.008 250);
+  --color-paper-2: oklch(21% 0.009 250);
+  --color-paper-3: oklch(13.5% 0.007 250);
+  --color-ink: oklch(95% 0.005 250);
+  --color-ink-2: oklch(83% 0.008 250);
+  --color-muted: oklch(71% 0.01 250);
+  --color-dim: oklch(56% 0.01 250);
+  --color-rule: oklch(31% 0.01 250);
+  --color-rule-2: oklch(42% 0.012 250);
+
+  /* Signals: amber = person / active action, cool = instrument / measurement */
+  --color-accent: oklch(82% 0.15 80);
+  --color-accent-hover: oklch(86% 0.14 80);
+  --color-accent-ink: oklch(18% 0.04 75);
+  --color-accent-soft: oklch(29% 0.05 80);
+  --color-focus: oklch(82% 0.15 80);
+
+  --color-cool: oklch(77% 0.12 245);
+  --color-cool-soft: oklch(29% 0.05 245);
+
+  --color-ok: oklch(76% 0.15 150);
+  --color-ok-ink: oklch(16% 0.04 150);
+  --color-ok-soft: oklch(24.5% 0.03 150);
+
+  --color-bad: oklch(70% 0.17 25);
+  --color-bad-soft: oklch(24.5% 0.035 25);
+
+  --color-scrim: oklch(10% 0.008 250 / 0.78);
+  --color-row-hover: oklch(24% 0.01 250);
+
+  /* Course Identifiers — OKLCH (used strictly as 2px spine or text cue) */
+  --course-nyp: oklch(77% 0.12 265);
+  --course-myd: oklch(82% 0.15 80);
+  --course-web: oklch(77% 0.12 215);
+  --course-ola: oklch(76% 0.15 150);
+  --course-ele: oklch(70% 0.16 20);
+  --course-yaz: oklch(77% 0.12 245);
+  --course-isg: oklch(79% 0.14 125);
+
+  /* Typography */
+  --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-outlier: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --tracking-display: -0.03em;
+  --display-weight: 500;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-reading: 3rem;
+
+  /* Spacing Scale */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  /* Geometry & Motion */
+  --radius-card: 10px;
+  --radius-pill: 6px;
+  --radius-chip: 4px;
+  --rule-hair: 1px;
+  --shadow-card: none;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-index Ladder */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  overflow-x: clip;
+  width: 100%;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.55;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--color-accent);
+  scrollbar-color: var(--color-rule-2) var(--color-paper);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 28%, transparent);
+  color: var(--color-ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.1;
+  color: var(--color-ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.measured {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.reading {
+  font-family: var(--font-outlier);
+  font-size: var(--text-reading);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* ==================== SHELL ==================== */
+.shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.side {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  background: var(--color-paper-3);
+  border-right: var(--rule-hair) solid var(--color-rule);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  overflow-y: auto;
+  z-index: var(--z-sticky);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-base);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  display: block;
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--color-ink);
+  line-height: 1.2;
+}
+
+.brand-sub {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  margin-top: var(--space-3xs);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.nav button {
+  cursor: pointer;
+  background: transparent;
+  border: var(--rule-hair) solid transparent;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  min-height: 38px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.nav button svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav button:hover {
+  color: var(--color-ink);
+  background: var(--color-paper-2);
+}
+
+.nav button.active {
+  color: var(--color-ink);
+  background: var(--color-paper-2);
+  border-color: var(--color-rule-2);
+}
+
+.nav button.active svg {
+  color: var(--color-accent);
+}
+
+.nav .nbadge {
+  margin-left: auto;
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-chip);
+  background: var(--color-paper);
+  border: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-cool);
+}
+
+.nav kbd {
+  margin-left: auto;
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-dim);
+  border: var(--rule-hair) solid var(--color-rule);
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-chip);
+  line-height: 1.1;
+}
+
+.side-stats {
+  margin-top: auto;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  padding-top: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.ss-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  gap: var(--space-xs);
+}
+
+.ss-row b {
+  font-family: var(--font-outlier);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ss-row.is-accent b {
+  color: var(--color-accent);
+}
+
+.side-foot {
+  font-size: var(--text-xs);
+  color: var(--color-dim);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  padding-top: var(--space-sm);
+  line-height: 1.5;
+}
+
+/* ==================== TOP COMMAND BAR ==================== */
+.content-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cmdbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-nav);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-paper);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  min-height: 60px;
+}
+
+.cmd-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.cmd-left h1 {
+  font-size: var(--text-lg);
+  white-space: nowrap;
+}
+
+.final-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-chip);
+  background: var(--color-cool-soft);
+  border: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+
+.final-pill b {
+  font-family: var(--font-outlier);
+  font-weight: 500;
+  color: var(--color-cool);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Persistent Stopwatch Instrument */
+.sw-dock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.sw-dock.running {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.sw-dock.paused {
+  border-color: var(--color-cool);
+}
+
+.sw-state {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-muted);
+  padding: 0 var(--space-2xs);
+}
+
+.sw-dock.running .sw-state {
+  color: var(--color-accent);
+}
+
+.sw-dock.paused .sw-state {
+  color: var(--color-cool);
+}
+
+.sw-sel {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-chip);
+  padding: var(--space-2xs) var(--space-xs);
+  min-height: 32px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sw-clock {
+  font-family: var(--font-outlier);
+  font-size: var(--text-base);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums slashed-zero;
+  min-width: 84px;
+  text-align: center;
+  color: var(--color-ink);
+  padding: 0 var(--space-2xs);
+}
+
+.main {
+  padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ==================== SURFACE PRIMITIVES (HAIRLINE PANELS) ==================== */
+.panel {
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.panel-pad {
+  padding: var(--space-lg);
+}
+
+.panel-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.panel-h h2, .panel-h h3 {
+  font-size: var(--text-base);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.sub {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.sub b {
+  font-family: var(--font-outlier);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.grid { display: grid; gap: var(--space-md); }
+.g-main { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mt { margin-top: var(--space-md); }
+.mb { margin-bottom: var(--space-md); }
+
+/* ==================== CONTROLS ==================== */
+.btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  min-height: 36px;
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover {
+  background: var(--color-row-hover);
+  border-color: var(--color-muted);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.btn.primary:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.btn.good {
+  background: var(--color-ok);
+  border-color: var(--color-ok);
+  color: var(--color-ok-ink);
+}
+
+.btn.good:hover {
+  background: color-mix(in oklab, var(--color-ok) 88%, var(--color-ink));
+}
+
+.btn.ghost {
+  background: var(--color-paper-3);
+  border-color: var(--color-rule-2);
+  color: var(--color-ink-2);
+}
+
+.btn.ghost:hover {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.btn.danger {
+  background: var(--color-bad-soft);
+  border-color: var(--color-bad);
+  color: var(--color-bad);
+}
+
+.btn.danger:hover {
+  background: color-mix(in oklab, var(--color-bad-soft) 80%, var(--color-bad));
+  color: var(--color-ink);
+}
+
+.btn.yt {
+  background: var(--color-cool-soft);
+  border-color: var(--color-rule-2);
+  color: var(--color-cool);
+}
+
+.btn.yt:hover {
+  border-color: var(--color-cool);
+  color: var(--color-ink);
+}
+
+.btn.sm {
+  min-height: 32px;
+  padding: var(--space-2xs) var(--space-sm);
+  font-size: var(--text-sm);
+}
+
+.btn.xs {
+  min-height: 28px;
+  padding: var(--space-2xs) var(--space-xs);
+  font-size: var(--text-xs);
+}
+
+/* Inputs */
+.inp, select.inp, textarea.inp {
+  width: 100%;
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-3);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+
+.inp:hover, select.inp:hover, textarea.inp:hover {
+  border-color: var(--color-muted);
+}
+
+.inp:focus-visible, select.inp:focus-visible, textarea.inp:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+input[type=date].inp, input[type=datetime-local].inp, select.inp {
+  color-scheme: dark;
+}
+
+textarea.inp {
+  min-height: 88px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field label {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  font-weight: 500;
+  margin-bottom: var(--space-2xs);
+}
+
+/* Progress Bar (transform-only, zero width transition) */
+.bar {
+  height: 4px;
+  width: 100%;
+  background: var(--color-paper-3);
+  overflow: hidden;
+  border-radius: var(--radius-chip);
+}
+
+.bar > i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--color-cool);
+  transform-origin: left center;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.bar.is-accent > i {
+  background: var(--color-accent);
+}
+
+/* State Chips */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-chip);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+.p-dim { background: var(--color-paper-3); color: var(--color-muted); }
+.p-good { background: var(--color-ok-soft); color: var(--color-ok); border-color: var(--color-ok); }
+.p-warn { background: var(--color-accent-soft); color: var(--color-accent); border-color: var(--color-accent); }
+.p-bad { background: var(--color-bad-soft); color: var(--color-bad); border-color: var(--color-bad); }
+.p-ok { background: var(--color-cool-soft); color: var(--color-cool); border-color: var(--color-cool); }
+
+.chips {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.chip {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xs) var(--space-sm);
+  min-height: 32px;
+  border-radius: var(--radius-chip);
+  background: var(--color-paper-3);
+  border: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.chip:hover {
+  color: var(--color-ink);
+  border-color: var(--color-rule-2);
+}
+
+.chip.on {
+  color: var(--color-cool);
+  background: var(--color-cool-soft);
+  border-color: var(--color-cool);
+}
+
+.c-mark {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--c);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ==================== SUMMARY HEADER BAND (TODAY) ==================== */
+.day-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-lg);
+  align-items: end;
+  padding-bottom: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.day-band h2 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-xs);
+}
+
+.day-band p {
+  font-size: var(--text-base);
+  color: var(--color-ink-2);
+  max-width: 65ch;
+}
+
+.day-band-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.day-band-actions {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ==================== TASK ROWS (FLAT HAIRLINE LIST — NO CARD IN CARD) ==================== */
+.task-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.task {
+  display: grid;
+  grid-template-columns: auto 2px minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  align-items: start;
+  padding: var(--space-md) var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.task:first-child {
+  border-top: 0;
+}
+
+.task:hover {
+  background: var(--color-row-hover);
+}
+
+.task.done {
+  background: var(--color-paper-3);
+}
+
+.task.done .t-title {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+.task.done .t-desc {
+  color: var(--color-dim);
+}
+
+.task .t-bar {
+  align-self: stretch;
+  background: var(--c);
+}
+
+.chk {
+  cursor: pointer;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-chip);
+  margin-top: var(--space-3xs);
+  background: var(--color-paper-3);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  display: grid;
+  place-items: center;
+  color: transparent;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.chk:hover {
+  border-color: var(--color-accent);
+}
+
+.chk.on {
+  background: var(--color-ok);
+  border-color: var(--color-ok);
+  color: var(--color-ok-ink);
+}
+
+.t-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-2xs);
+}
+
+.t-course {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--c);
+}
+
+.t-kind {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  background: var(--color-paper-3);
+  border: var(--rule-hair) solid var(--color-rule);
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-chip);
+}
+
+.t-title {
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--color-ink);
+  line-height: 1.35;
+}
+
+.t-desc {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin-top: var(--space-2xs);
+  line-height: 1.5;
+  max-width: 65ch;
+}
+
+.t-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  margin-top: var(--space-sm);
+}
+
+.t-min {
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  color: var(--color-cool);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ==================== COMPACT TRAIL ROWS ==================== */
+.ad-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  border-left: 2px solid var(--c);
+  font-size: var(--text-sm);
+}
+
+.ad-row:first-child {
+  border-top: 0;
+}
+
+.ad-row.done {
+  background: var(--color-paper-3);
+  color: var(--color-dim);
+  text-decoration: line-through;
+}
+
+.ad-row .ad-t {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==================== 27-DAY PLAN & PHASE STRIP ==================== */
+.phase-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--rule-hair);
+  background: var(--color-rule);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  margin-bottom: var(--space-md);
+}
+
+.p-box {
+  cursor: pointer;
+  background: var(--color-paper-2);
+  border: 0;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.p-box:hover {
+  background: var(--color-row-hover);
+}
+
+.p-box.now {
+  background: var(--color-cool-soft);
+}
+
+.p-box.selected {
+  background: var(--color-accent-soft);
+}
+
+.p-box b {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.p-box .p-pace {
+  font-family: var(--font-outlier);
+  color: var(--color-cool);
+}
+
+.agenda-day {
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  margin-bottom: var(--space-md);
+}
+
+.agenda-day.is-today {
+  border-color: var(--color-accent);
+}
+
+.agenda-day.is-past {
+  opacity: 0.72;
+}
+
+.ad-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-paper-3);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.ad-head b {
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+
+/* ==================== NYP CODE TEMPLATES ==================== */
+.code-pre {
+  padding: var(--space-md) var(--space-lg);
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  overflow-x: auto;
+  line-height: 1.6;
+  background: var(--color-paper-3);
+}
+
+/* ==================== SUBTABS & ENGLISH LAB ==================== */
+.subtabs {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: var(--space-2xs);
+  margin-bottom: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.subtab {
+  cursor: pointer;
+  background: transparent;
+  border: var(--rule-hair) solid transparent;
+  padding: var(--space-xs) var(--space-md);
+  min-height: 36px;
+  border-radius: var(--radius-pill) var(--radius-pill) 0 0;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+
+.subtab:hover {
+  color: var(--color-ink);
+  background: var(--color-paper-2);
+}
+
+.subtab.on {
+  color: var(--color-accent);
+  background: var(--color-paper-2);
+  border-color: var(--color-rule);
+  border-bottom-color: var(--color-paper-2);
+}
+
+.flash-card {
+  max-width: 640px;
+  margin: var(--space-lg) auto var(--space-md);
+  min-height: 220px;
+  padding: var(--space-xl) var(--space-lg);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-3);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+
+.flash-card:hover {
+  border-color: var(--color-accent);
+}
+
+.flash-word {
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  color: var(--color-ink);
+  margin: var(--space-sm) 0 var(--space-xs);
+}
+
+.flash-tr {
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--color-accent);
+  margin: var(--space-xs) 0;
+}
+
+.flash-syn {
+  font-size: var(--text-sm);
+  color: var(--color-cool);
+  font-weight: 500;
+}
+
+.flash-ctx {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  max-width: 56ch;
+}
+
+.vgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--rule-hair);
+  background: var(--color-rule);
+}
+
+.vcard {
+  padding: var(--space-md);
+  background: var(--color-paper-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.vcard.mast {
+  background: var(--color-ok-soft);
+}
+
+.qbox {
+  padding: var(--space-md) var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.qbox:first-child {
+  border-top: 0;
+}
+
+.qopt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  margin-top: var(--space-xs);
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+
+.qopt:hover {
+  border-color: var(--color-cool);
+}
+
+.qopt.correct {
+  border-color: var(--color-ok);
+  background: var(--color-ok-soft);
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.qopt.wrong {
+  border-color: var(--color-bad);
+  background: var(--color-bad-soft);
+  color: var(--color-ink);
+}
+
+.hl-word {
+  display: inline;
+  padding: 0 var(--space-2xs);
+  border-radius: var(--radius-chip);
+  background: var(--color-accent-soft);
+  border-bottom: var(--rule-hair) solid var(--color-accent);
+  color: var(--color-ink);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.hl-word:hover {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.passage-block {
+  padding: var(--space-md) var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  line-height: 1.75;
+  font-size: var(--text-base);
+  color: var(--color-ink-2);
+}
+
+.passage-block:first-child {
+  border-top: 0;
+}
+
+.passage-tr {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-cool-soft);
+  border-left: 2px solid var(--color-cool);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  line-height: 1.6;
+  display: none;
+}
+
+.passage-tr.show {
+  display: block;
+}
+
+/* Tables */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.tbl th, .tbl td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tbl th {
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--color-paper-3);
+}
+
+.tbl tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ==================== LOG & ANALYTICS ==================== */
+.big-clock-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.log-chart {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: var(--space-2xs);
+  align-items: end;
+  height: 152px;
+  padding: var(--space-md) var(--space-sm) var(--space-xs);
+  background: var(--color-paper-3);
+}
+
+.lc-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+.lc-v {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-cool);
+}
+
+.lc-b {
+  width: 100%;
+  max-width: 24px;
+  min-height: 4px;
+  border-radius: var(--radius-chip) var(--radius-chip) 0 0;
+  background: var(--color-cool);
+}
+
+.lc-b.z {
+  background: var(--color-rule);
+}
+
+.lc-b.is-today {
+  background: var(--color-accent);
+}
+
+.lc-d {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.heat {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-2xs);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.hc {
+  aspect-ratio: 1;
+  border-radius: var(--radius-chip);
+  background: var(--color-paper-3);
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+.hc.l1 { background: var(--color-cool-soft); border-color: var(--color-cool); }
+.hc.l2 { background: color-mix(in oklab, var(--color-cool) 55%, var(--color-paper-3)); border-color: var(--color-cool); }
+.hc.l3 { background: var(--color-cool); border-color: var(--color-cool); }
+.hc.l4 { background: var(--color-ok); border-color: var(--color-ok); }
+.hc.today { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+
+.day-grp {
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.day-grp:first-child {
+  border-top: 0;
+}
+
+.day-grp-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-paper-3);
+  font-size: var(--text-sm);
+}
+
+.dg-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  border-left: 2px solid var(--c);
+  font-size: var(--text-sm);
+}
+
+/* ==================== COURSES & TIMETABLE ==================== */
+.cgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--space-md);
+}
+
+.ccard {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border-top: 2px solid var(--c);
+}
+
+.stat-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--rule-hair);
+  background: var(--color-rule);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.stat-cell {
+  padding: var(--space-sm);
+  background: var(--color-paper-3);
+}
+
+.stat-cell-l {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.stat-cell-v {
+  font-family: var(--font-outlier);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  margin-top: var(--space-3xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.tt {
+  display: grid;
+  grid-template-columns: 64px repeat(5, minmax(120px, 1fr));
+  gap: var(--rule-hair);
+  background: var(--color-rule);
+}
+
+.tt .th {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-muted);
+  text-align: center;
+  padding: var(--space-sm);
+  background: var(--color-paper-3);
+}
+
+.tt .th.now {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.tt .tm {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  display: grid;
+  place-items: center;
+  background: var(--color-paper-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.tt .cell {
+  min-height: 58px;
+  background: var(--color-paper-2);
+  padding: var(--space-2xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.lesson {
+  border-radius: var(--radius-chip);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-paper-3);
+  border-left: 2px solid var(--c);
+  font-size: var(--text-xs);
+}
+
+.lesson b {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.lesson small {
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+}
+
+.lunch {
+  grid-column: 2 / -1;
+  font-size: var(--text-xs);
+  color: var(--color-dim);
+  text-align: center;
+  padding: var(--space-xs);
+  background: var(--color-paper-3);
+}
+
+/* ==================== MODAL & TOASTS ==================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  background: var(--color-scrim);
+}
+
+.modal.show {
+  display: flex;
+}
+
+.mpanel {
+  width: min(560px, 100%);
+  max-height: 88dvh;
+  overflow: auto;
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+}
+
+.toasts {
+  position: fixed;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.toast {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  max-width: 360px;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.empty {
+  padding: var(--space-lg);
+  text-align: center;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.explain {
+  padding: var(--space-md) var(--space-lg);
+}
+
+.explain li {
+  margin: 0 0 var(--space-sm) var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
+.explain b {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.explain code {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-cool);
+  background: var(--color-paper-3);
+  padding: var(--space-3xs) var(--space-2xs);
+  border-radius: var(--radius-chip);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1120px) {
+  .g-main, .g2, .g4 { grid-template-columns: minmax(0, 1fr); }
+  .phase-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .day-band { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 960px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .side {
+    position: fixed;
+    bottom: 0;
+    top: auto;
+    left: 0;
+    right: 0;
+    height: auto;
+    flex-direction: row;
+    padding: var(--space-xs);
+    z-index: var(--z-sticky-nav);
+    border-right: 0;
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+  .brand, .side-stats, .side-foot { display: none; }
+  .nav { flex-direction: row; justify-content: space-around; width: 100%; }
+  .nav button { flex-direction: column; gap: var(--space-3xs); padding: var(--space-xs); font-size: var(--text-xs); min-height: 44px; }
+  .nav kbd, .nav .nbadge { display: none; }
+  .cmdbar { padding: var(--space-sm) var(--space-md); }
+  .main { padding: var(--space-md) var(--space-md) 88px; }
+  .g3 { grid-template-columns: minmax(0, 1fr); }
+  .task { padding: var(--space-sm) var(--space-md); }
+  .panel-h { padding: var(--space-sm) var(--space-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">M</div>
+      <div>
+        <span class="brand-name">Final Kampı</span>
+        <span class="brand-sub">Harran BM 2 · 28 Gün</span>
+      </div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Ana menü">
+      <button type="button" data-page="today"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-5.2"/></svg><span>Bugün ve Ödevler</span><span class="nbadge" id="nb-today">0</span></button>
+      <button type="button" data-page="plan"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg><span>28 Günlük Program</span><kbd>2</kbd></button>
+      <button type="button" data-page="nyp"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span>NYP C++ ve Video</span><span class="nbadge" id="nb-nyp">0</span></button>
+      <button type="button" data-page="english"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h7m-3.5-2v2m2.5 0c0 4.5-2.5 8-6 10m1-6c1.5 2.5 3.5 4.5 6 6m3 3 3.5-9 3.5 9m-5.8-3h4.6"/></svg><span>İngilizce Lab</span><span class="nbadge" id="nb-eng">0</span></button>
+      <button type="button" data-page="log"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span>Çalışma Günlüğü</span><kbd>5</kbd></button>
+      <button type="button" data-page="courses"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h6M8 13h6"/></svg><span>Dersler ve Notlar</span><kbd>6</kbd></button>
+    </nav>
+    <div class="side-stats" id="side-stats"></div>
+    <div class="side-foot">Ahmet Maksut Gürsu<br>Kısayollar: 1–6 sayfa, Boşluk sayaç</div>
+  </aside>
+
+  <div class="content-wrap">
+    <header class="cmdbar">
+      <div class="cmd-left">
+        <h1 id="page-title">Bugün ve Ödevler</h1>
+        <span class="final-pill" role="status"><span id="top-final">…</span></span>
+      </div>
+      <div class="sw-dock" id="sw-dock" title="Arka planda kesintisiz sayan çalışma sayacı">
+        <span class="sw-state" id="sw-state">Hazır</span>
+        <select class="sw-sel" id="sw-course" aria-label="Sayaç dersi" onchange="setTimerCourse(this.value)"></select>
+        <span class="sw-clock" id="sw-clock">00:00:00</span>
+        <button type="button" class="btn xs primary" id="sw-btn" onclick="timerToggle()">Başlat</button>
+        <button type="button" class="btn xs good" id="sw-save" style="display:none" onclick="timerSave()">Kaydet</button>
+      </div>
+    </header>
+    <main class="main" id="view"></main>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal()"><div class="mpanel" id="mpanel"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ===================== YARDIMCILAR ===================== */
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d);};
+const todayStr=()=>ymd(new Date());
+const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const TR_D=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const TR_M=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const fmtLong=s=>{const d=parse(s);return `${d.getDate()} ${TR_M[d.getMonth()]} ${TR_D[d.getDay()]}`;};
+const fmtShort=s=>{const d=parse(s);return `${d.getDate()} ${TR_M[d.getMonth()].slice(0,3)}`;};
+const fmtMin=m=>{m=Math.round(m||0);if(m<60)return `${m}\u00A0dk`;const h=Math.floor(m/60),r=m%60;return r?`${h}\u00A0sa ${r}\u00A0dk`:`${h}\u00A0sa`;};
+const fmtHMS=sec=>{sec=Math.max(0,Math.floor(sec||0));return `${pad(Math.floor(sec/3600))}:${pad(Math.floor((sec%3600)/60))}:${pad(sec%60)}`;};
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+
+/* ===================== DERSLER & TAKVİM ===================== */
+const CAMP_START='2026-12-21';
+const CAMP_DAYS=28;
+const PLAYLIST_ID='PLY20HpFruiK17RArt5Guq8fF4GQgssQ0m';
+const PLAYLIST_URL=`https://www.youtube.com/playlist?list=${PLAYLIST_ID}`;
+const yt=vid=>`https://www.youtube.com/watch?v=${vid}&list=${PLAYLIST_ID}`;
+const FINAL_START=new Date(2027,0,18,9,0,0);
+
+const COURSES=[
+  {id:'nyp',code:'2405040303',name:'Nesne Yönelimli Programlama',short:'NYP',teacher:'Doç.Dr. Nagehan İlhan',color:'var(--course-nyp)',credit:5,pass:50,target:75},
+  {id:'myd',code:'2405040301',name:'Mesleki Yabancı Dil I',short:'İngilizce',teacher:'Dr.Öğr.Üyesi Zehra Bozdağ Karakeçi',color:'var(--course-myd)',credit:6,pass:35,target:60},
+  {id:'web',code:'2405040305',name:'Web Programlama I',short:'Web',teacher:'Öğr.Gör. Yasin Badur',color:'var(--course-web)',credit:5,pass:50,target:75},
+  {id:'ola',code:'2405040304',name:'Olasılık ve İstatistik',short:'Olasılık',teacher:'Prof.Dr. Aydın İzgi',color:'var(--course-ola)',credit:4,pass:50,target:70},
+  {id:'ele',code:'2405040302',name:'Elektronik Devreler',short:'Elektronik',teacher:'Dr.Öğr.Üyesi Fatma Zuhal Adalar',color:'var(--course-ele)',credit:5,pass:50,target:70},
+  {id:'yaz',code:'2405040309',name:'Yazılım Tasarımı ve Mimarisi',short:'Yazılım T.',teacher:'Dr.Öğr.Üyesi Harun Çiğ',color:'var(--course-yaz)',credit:4,pass:50,target:70},
+  {id:'isg',code:'2463000G05',name:'İş Sağlığı ve Güvenliği 1',short:'İSG',teacher:'Öğr.Gör. Cihat Bengi',color:'var(--course-isg)',credit:2,pass:50,target:70,remote:true}
+];
+const CMAP=Object.fromEntries(COURSES.map(c=>[c.id,c]));
+
+const TIMETABLE=[
+  {day:1,start:'09:00',end:'11:50',c:'ola',room:'BM-F301, 3. Kat Amfi'},
+  {day:2,start:'08:00',end:'10:50',c:'web',room:'E Blok-201, Yazılım Müh.'},
+  {day:2,start:'08:00',end:'09:50',c:'isg',room:'Uzaktan (çevrim içi)'},
+  {day:2,start:'13:00',end:'15:50',c:'myd',room:'BM-F101 Nolu Derslik'},
+  {day:3,start:'13:00',end:'16:50',c:'nyp',room:'BM-F301, 3. Kat Amfi'},
+  {day:4,start:'08:00',end:'11:50',c:'ele',room:'BM-F301, 3. Kat Amfi'},
+  {day:5,start:'08:00',end:'10:50',c:'yaz',room:'BM-F301, 3. Kat Amfi'},
+  {day:5,start:'16:00',end:'16:50',c:'myd',room:'BM-F101 Nolu Derslik'}
+];
+
+const PHASES=[
+  {id:'warm',name:'1. Hafif Isınma',dates:'21–24 Ara',from:'2026-12-21',to:'2026-12-24',pace:'75–90 dk/gün',desc:'Sıkmadan başlangıç: Fehmi Uyar Ders 72–76, VS Code ilk sınıflar ve İngilizce Hafta 1 kelimeleri.'},
+  {id:'build',name:'2. Temel İnşa',dates:'25–29 Ara',from:'2026-12-25',to:'2026-12-29',pace:'2–2.5 sa/gün',desc:'NYP (Pointer, Static, Friend, Overloading, Kalıtım) ve İngilizce Hafta 2 PDF.'},
+  {id:'focus',name:'3. Yoğunlaşma',dates:'30 Ara–4 Oca',from:'2026-12-30',to:'2027-01-04',pace:'2.5–3 sa/gün',desc:'NYP tamamlanıyor (Abstract, Template, Struct, Try/Catch, Dinamik Bellek) ile Web ve İngilizce.'},
+  {id:'all',name:'4. Tüm Dersler',dates:'5–13 Oca',from:'2027-01-05',to:'2027-01-13',pace:'3–3.5 sa/gün',desc:'Olasılık, Elektronik, Yazılım Tasarımı ve İSG devreye giriyor; NYP ve İngilizce canlı tutuluyor.'},
+  {id:'camp',name:'5. Final Kampı',dates:'14–17 Oca',from:'2027-01-14',to:'2027-01-17',pace:'4 sa/gün',desc:'Çıkmış sorular, kağıtta C++ kod çıktısı tahmini, İngilizce tam metin denemeleri ve sınav arifesi.'}
+];
+const phaseOf=d=>PHASES.find(p=>d>=p.from&&d<=p.to)||(d<PHASES[0].from?PHASES[0]:PHASES[PHASES.length-1]);
+
+/* ===================== 28 GÜNLÜK SOMUT ÖDEV PROGRAMI (21 ARA 2026 -> 17 OCA 2027) ===================== */
+const BASE_TASKS=[
+  // ===== EVRE 1: HAFİF ISINMA (21–24 Aralık) =====
+  {id:'t_1210_1',date:'2026-12-21',c:'nyp',kind:'Video İzle',min:30,
+   title:'Ders 72 ve 73 İzle: OOP Mantığı, Metodlar ve Constructors',
+   desc:'Fehmi Uyar oynatma listesinin OOP başlangıcı. İzlerken sınıf (class), nesne (object) ve kurucu metot (constructor) mantığını kavra.',
+   vids:[{n:72,id:'S0g4tVU-YYE',label:'Ders 72: OOP ve Mantığı'},{n:73,id:'9y0Fozm63e0',label:'Ders 73: Metodlar ve Constructors'}]},
+  {id:'t_1210_2',date:'2026-12-21',c:'nyp',kind:'VS Code Pratik',min:20,
+   title:'VS Code: İlk Ogrenci sınıfını sıfırdan yaz ve derle',
+   desc:'ad, numara, ortalama değişkenleri, parametreli constructor ve bilgiYazdir() metodu olan Ogrenci sınıfı oluştur; main() içinde 2 nesne üretip yazdır.'},
+  {id:'t_1210_3',date:'2026-12-21',c:'myd',kind:'Kelime Ezberi',min:25,action:'english',
+   title:'Hafta 1 (1/3): İlk 15 işaretli kelimeyi Flashcard ile ezberle',
+   desc:'İngilizce Lab Kelime Kartlarından ilk 15 kelimeyi (digging deeper into, concise, curate, substantial, brevity, discursive…) çalış ve bildiklerini işaretle.'},
+
+  {id:'t_1211_1',date:'2026-12-22',c:'nyp',kind:'Video İzle',min:30,
+   title:'Ders 74 ve 75 İzle: OOP Örnek, Access Specifiers, Encapsulation ve Destructor',
+   desc:'public, private ve protected erişim belirleyicilerini, kapsülleme (encapsulation) mantığını ve yıkıcı metodu (~Class) öğren.',
+   vids:[{n:74,id:'RA-5XVoendc',label:'Ders 74: OOP Örnek'},{n:75,id:'YOisTVznpdQ',label:'Ders 75: Encapsulation ve Destructor'}]},
+  {id:'t_1211_2',date:'2026-12-22',c:'nyp',kind:'VS Code Pratik',min:20,
+   title:'VS Code: BankaHesabi sınıfı (private bakiye, getter/setter, destructor)',
+   desc:'bakiye değişkenini private yap; paraYatir(), paraCek() (negatif kontrolüyle) ve ~BankaHesabi() yıkıcı metodunu yazıp terminalde çalışmasını gör.'},
+  {id:'t_1211_3',date:'2026-12-22',c:'myd',kind:'Kelime ve Test',min:25,action:'english',
+   title:'Hafta 1 (2/3): Sonraki 18 kelimeyi ezberle ve 10 soruluk mini test çöz',
+   desc:'İngilizce Lab içinde 16–33 arası kelimeleri bitirip 10 Soruluk Kelime Testinde kendini dene.'},
+
+  {id:'t_1212_1',date:'2026-12-23',c:'nyp',kind:'Video İzle',min:30,
+   title:'Ders 76 ve 86 İzle: Modüler Yapı (.h/.cpp) ve Namespace (::) Mantığı',
+   desc:'Sınıf bildirimini header (.h) dosyasına, gövdeyi .cpp dosyasına ayırmayı ve isim uzaylarını (Ders 2 PDF müfredatı) öğren.',
+   vids:[{n:76,id:'6uHuqPoBeqs',label:'Ders 76: Modüler Yapı'},{n:86,id:'mpMhn70oFuM',label:'Ders 86: Namespace Mantığı'}]},
+  {id:'t_1212_2',date:'2026-12-23',c:'nyp',kind:'VS Code Pratik',min:25,
+   title:'VS Code: Araba sınıfını Araba.h ve Araba.cpp olarak ayır',
+   desc:'Kendi namespace bloğunu (ör. namespace Galeri) tanımla; Araba sınıfını iki dosyaya bölüp main.cpp içinden :: ile çağır.'},
+  {id:'t_1212_3',date:'2026-12-23',c:'myd',kind:'Kelime ve Test',min:30,action:'english',
+   title:'Hafta 1 (3/3): Kalan 19 kelimeyi tamamla ve testte 9/10 üstü yap',
+   desc:'Hocanın parantez içinde verdiği 8 eş anlamlıyı (concise=short/brief, curate=compile, coherent=comprehensible, seek=look for…) özellikle pekiştir.'},
+
+  {id:'t_1213_1',date:'2026-12-24',c:'nyp',kind:'Haftalık Tekrar',min:35,
+   title:'VS Code: Videoya bakmadan sıfırdan Kitap sınıfı yaz',
+   desc:'İlk 4 günün özeti: private alanlar, parametreli ve parametresiz 2 constructor, getter/setter ve destructor tek seferde kendi elinle yaz.'},
+  {id:'t_1213_2',date:'2026-12-24',c:'myd',kind:'Metin ve Prova',min:35,action:'english',
+   title:'Hafta 1 Okuma ve Sınav Provası: Prompt Types In-Depth',
+   desc:'İngilizce Lab Metin Okuma bölümünden tüm metni oku (vurgulu kelimelere tıkla), ardından Şıklı (6) ve Doğru/Yanlış (6) sorularını çöz.'},
+
+  // ===== EVRE 2: TEMEL İNŞA (25–29 Aralık) =====
+  {id:'t_1214_1',date:'2026-12-25',c:'nyp',kind:'Video İzle',min:35,
+   title:'Ders 82 ve 83 İzle: Nesne Pointerları (->) ve Static Üyeler',
+   desc:'Nesneye pointer ile erişim (ptr->metot()) ve tüm nesnelerin paylaştığı static değişken/metot mantığı. (Pointer hatırlatması gerekirse Ders 65.)',
+   vids:[{n:82,id:'xCUPiF9sVws',label:'Ders 82: Nesne Pointerları'},{n:83,id:'t_A1PbcETfw',label:'Ders 83: Static Üyeler'}]},
+  {id:'t_1214_2',date:'2026-12-25',c:'nyp',kind:'VS Code Pratik',min:30,
+   title:'VS Code: static int sayac ile nesne sayan Kullanici sınıfı',
+   desc:'Her yeni nesne üretildiğinde constructor sayacı ++, destructor -- yapsın; static metotla ve nesne pointerı (->) ile yazdır.'},
+  {id:'t_1214_3',date:'2026-12-25',c:'myd',kind:'Klasik Prova',min:25,action:'english',
+   title:'Hafta 1 Klasik ve Çeviri Provası (5 Soru)',
+   desc:'İngilizce Lab Sınav Provası Bölüm 3 içindeki 5 klasik/çeviri sorusunu kendi cümlelerinle yazıp örnek cevapla kıyasla.'},
+
+  {id:'t_1215_1',date:'2026-12-26',c:'nyp',kind:'Video İzle',min:35,
+   title:'Ders 84 ve 85 İzle: Friend Fonksiyon/Sınıflar, Const ve Virtual Metodlar',
+   desc:'Sınıf dışı bir fonksiyonun private üyelere erişimi (friend), const üye fonksiyonlar ve sanal metotlara giriş.',
+   vids:[{n:84,id:'-maFFRZwteo',label:'Ders 84: Friend Fonksiyon/Sınıf'},{n:85,id:'NnMOx58Ymp0',label:'Ders 85: Const ve Virtual'}]},
+  {id:'t_1215_2',date:'2026-12-26',c:'nyp',kind:'VS Code Pratik',min:25,
+   title:'VS Code: friend fonksiyon ve const üye metot örneği kodla',
+   desc:'Kutu sınıfının private uzunluk değerini okuyan bir friend fonksiyon ve veriyi değiştirmeyen void goster() const metodu yaz.'},
+  {id:'t_1215_3',date:'2026-12-26',c:'myd',kind:'Yeni Hafta PDF',min:30,action:'english',
+   title:'Hafta 2 PDF: Yeni ders kelimelerini ekle ve ilk 15 kelimeyi çalış',
+   desc:'Hoca yeni PDF paylaşınca İngilizce Lab bölümüne ekle ve ilk 15 işaretli kelimeyi ezberle.'},
+
+  {id:'t_1216_1',date:'2026-12-27',c:'nyp',kind:'Video İzle',min:35,
+   title:'Ders 80 ve 81 İzle: Nesnelerde Overloading, Polimorfizm ve this İşaretçisi',
+   desc:'Aynı isimde farklı parametreli fonksiyonlar (overloading), this-> işaretçisi ve çok biçimlilik temeli.',
+   vids:[{n:80,id:'uWeZDlZekVE',label:'Ders 80: Overloading'},{n:81,id:'KUxYPPjzZSw',label:'Ders 81: Polimorfizm ve this'}]},
+  {id:'t_1216_2',date:'2026-12-27',c:'nyp',kind:'VS Code Pratik',min:25,
+   title:'VS Code: this-> kullanan sınıf ve NYP ders örneği tekrarı',
+   desc:'Hocanın tahtada yazdığı örneği VS Code içinde mutlaka çalıştır ve this-> zincirleme çağrı dene.'},
+  {id:'t_1217_1',date:'2026-12-27',c:'nyp',kind:'Ders 4 PDF ve Kod',min:50,
+   title:'Hocanın Ders 4 PDF: Operatör Aşırı Yükleme (operator+ ve operator=)',
+   desc:'Sınavda kesin çıkan konu. KarmasikSayi veya Vektor2D sınıfında operator+ ve *this döndüren kaskad atama (a=b=c) operator= kodla.'},
+  {id:'t_1216_3',date:'2026-12-27',c:'myd',kind:'Kelime Tekrar',min:20,action:'english',
+   title:'Hafta 2 kelimelerinden 15 kelime daha ezberle',
+   desc:'Kısa ve net: günde 15 kelime alışkanlığını kırma.'},
+
+  {id:'t_1218_1',date:'2026-12-28',c:'nyp',kind:'Ders 4 PDF Devam',min:55,
+   title:'Operatör Aşırı Yükleme (operator[], operator(), ++z / z++) ve Copy Constructor',
+   desc:'VS Code içinde Sayac sınıfı yaz: ++s (prefix) ile s++ (postfix, int dummy parametreli) farkını ve Copy Constructor çağrılma anlarını test et.'},
+  {id:'t_1217_2',date:'2026-12-28',c:'myd',kind:'Kelime Testi',min:25,action:'english',
+   title:'Hafta 2 kalan kelimeler ve 10 soruluk kelime testi',
+   desc:'Hafta 2 işaretli kelimelerini tamamlayıp testte 8/10 üstü hedefle.'},
+  {id:'t_1218_2',date:'2026-12-28',c:'myd',kind:'Metin Okuma',min:30,action:'english',
+   title:'Hafta 2 Metnini oku ve zıtlık/örnek bağlaçlarını bul',
+   desc:'While, in contrast to, such as, by leveraging geçen cümlelerin altını çiz; sınavdaki D/Y ve şıklı sorular hep buradan gelir.'},
+
+  {id:'t_1219_1',date:'2026-12-29',c:'nyp',kind:'Video İzle',min:45,
+   title:'Ders 77, 78 ve 79 İzle: Inheritance (Kalıtım) Kullanımı ve Örnekleri',
+   desc:'Taban sınıf (Base) ve türemiş sınıf (Derived) ilişkisi ile initializer list (: Base(x)) pratiği. Hocanın Ders 5 PDF konusuyla birebir örtüşür.',
+   vids:[{n:77,id:'6bDs-4Bkhf4',label:'Ders 77: Inheritance Kullanımı'},{n:78,id:'3wVsffAdHHg',label:'Ders 78: Neden Inheritance?'},{n:79,id:'dO7ztTaHCYg',label:'Ders 79: Inheritance Örnekleri'}]},
+  {id:'t_1219_2',date:'2026-12-29',c:'nyp',kind:'VS Code Pratik',min:40,
+   title:'VS Code: Ders 5 PDF Teacher/Principal ve Calisan/Muhendis kodla',
+   desc:'public, protected ve private türetme farklarını derleme hatası alarak gör ve taban sınıf kurucusunu initializer list ile çağır.'},
+  {id:'t_1219_3',date:'2026-12-29',c:'myd',kind:'Karma Tekrar',min:25,action:'english',
+   title:'Hafta 1 ve Hafta 2 altı çizili kelimeler karma tekrar + mini test',
+   desc:'Unutmaya başladığın kelimeleri Flashcard ile tazele ve 10 soruluk hızlı test çöz.'},
+
+  // ===== EVRE 3: YOĞUNLAŞMA (30 Aralık – 4 Ocak · + Web) =====
+  {id:'t_1221_1',date:'2026-12-30',c:'nyp',kind:'Video ve Pratik',min:50,
+   title:'Ders 88 İzle: Kalıtım Örneği ve 3 Katmanlı Constructor/Destructor Zinciri',
+   desc:'VS Code içinde Ders 5 PDF Örnek 5 (A -> B -> C) zincirini kodla; çıktıdaki A, B, C kurucu ve C, B, A yıkıcı sırasını doğrula.',
+   vids:[{n:88,id:'wKKaucKuHy8',label:'Ders 88: Kalıtım Örneği'}]},
+  {id:'t_1221_2',date:'2026-12-30',c:'web',kind:'Web Pratik',min:45,
+   title:'Web HTML Tekrar: Tablolar (colspan/rowspan), Listeler ve Linkler',
+   desc:'VS Code içinde karmaşık bir ders programı tablosunu colspan ve rowspan kullanarak sıfırdan kodla.'},
+  {id:'t_1221_3',date:'2026-12-30',c:'myd',kind:'Kelime',min:20,action:'english',
+   title:'Önceki haftaların zorlandığın kelimelerine 20 dk tekrar',
+   desc:'Hafta 1–2 eş anlamlılarını tek seferde hatasız söyle.'},
+
+  {id:'t_1222_1',date:'2026-12-31',c:'nyp',kind:'Ders 6 PDF ve Kod',min:55,
+   title:'Hocanın Ders 6 PDF: Scope Masking, using, Çoklu Türetme ve Diamond Problem',
+   desc:'Sınav favorisi: Gparent, Mother, Father ve Child kodunu önce ambiguous hatayla gör, sonra virtual public Gparent ile çöz ve using Base::foo dene.'},
+  {id:'t_1222_2',date:'2026-12-31',c:'myd',kind:'Hafta 3 PDF',min:35,action:'english',
+   title:'Hafta 3 PDF: Dersteki yeni içeriğin ilk 15–20 işaretli kelimesini ezberle',
+   desc:'Yeni haftanın kelimelerini sıcağı sıcağına listeye ekle.'},
+  {id:'t_1222_3',date:'2026-12-31',c:'web',kind:'Ders Tekrarı',min:25,
+   title:'Web Programlama dersinde işlenen kodları VS Code içinde dene',
+   desc:'Hocanın gösterdiği yeni etiket ve CSS özelliklerini 25 dk uygula.'},
+
+  {id:'t_1223_1',date:'2027-01-01',c:'nyp',kind:'Video İzle',min:35,
+   title:'Ders 87 ve 89 İzle: Abstraction (Soyutlama) ve Abstract Class (= 0)',
+   desc:'Saf sanal fonksiyon (virtual void f() = 0), soyut sınıftan nesne üretilememesi ve dinamik bağlama mantığı.',
+   vids:[{n:87,id:'3zwAUyjKLEI',label:'Ders 87: Abstraction'},{n:89,id:'S_ynxPUhddQ',label:'Ders 89: Abstract Class Örneği'}]},
+  {id:'t_1223_2',date:'2027-01-01',c:'nyp',kind:'VS Code Pratik',min:35,
+   title:'VS Code: Soyut Sekil sınıfı, Daire ve Dikdortgen polimorfizm örneği',
+   desc:'Sekil* dizisi oluşturup içine Daire ve Dikdortgen nesneleri koy; döngüde tek satırda her birinin alan() metodunu çağır.'},
+  {id:'t_1223_3',date:'2027-01-01',c:'myd',kind:'Kelime',min:25,action:'english',
+   title:'Hafta 3 kalan işaretli kelimeler ve 10 soruluk test',
+   desc:'Yeni haftanın tüm altı çizili kelimelerini oturt.'},
+
+  {id:'t_1224_1',date:'2027-01-02',c:'nyp',kind:'Video ve Pratik',min:50,
+   title:'Ders 90 İzle: Şablonlar (Templates) ve VS Code Kutu<T> sınıfı yaz',
+   desc:'template <typename T> ile hem int hem string alan maksimum(a,b) fonksiyonu ve generic Kutu<T> sınıfı kodla.',
+   vids:[{n:90,id:'cP3wGpYKT1U',label:'Ders 90: Şablonlar (Templates)'}]},
+  {id:'t_1224_2',date:'2027-01-02',c:'web',kind:'Web Pratik',min:45,
+   title:'Web: HTML Formlar (input türleri) ve CSS Seçiciler / Öncelik',
+   desc:'Kayıt formu oluşturup element, class, id ve inline CSS önceliklerini test et.'},
+  {id:'t_1224_3',date:'2027-01-02',c:'myd',kind:'Metin Okuma',min:30,action:'english',
+   title:'Hafta 3 metin okuma ve 5 klasik / D-Y soru pratiği',
+   desc:'Uzun metinden hızlı bilgi tarama (scanning) yap.'},
+
+  {id:'t_1225_1',date:'2027-01-03',c:'nyp',kind:'Video İzle',min:45,
+   title:'Ders 91–94 İzle: Struct, Typedef ve İç İçe Yapılar (Has-a)',
+   desc:'Ders 3 PDF içindeki struct vs class farkı ve bir sınıfın başka bir sınıfı üye olarak içermesi (has-a ilişkisi).',
+   vids:[{n:91,id:'aibg0xb2xk0',label:'Ders 91: Struct'},{n:92,id:'wdmelJ161mQ',label:'Ders 92: Struct ve Typedef'},{n:93,id:'mBDIY-CrI_c',label:'Ders 93: İç İçe Yapılar'},{n:94,id:'G2E592hcJKs',label:'Ders 94: Struct Örneği'}]},
+  {id:'t_1226_1',date:'2027-01-03',c:'nyp',kind:'Video ve Pratik',min:45,
+   title:'Ders 95 İzle: İstisnalar (try, catch, throw) ve Adres struct pratiği',
+   desc:'Sıfıra bölme veya yetersiz bakiye durumunda throw fırlatıp catch ile yakalayan örnek + Ogrenci içinde Adres struct (has-a) kodla.',
+   vids:[{n:95,id:'c2zfdXH3H_I',label:'Ders 95: İstisnalar (try/catch)'}]},
+  {id:'t_1226_2',date:'2027-01-03',c:'web',kind:'Web Pratik',min:50,
+   title:'Web: CSS Kutu Modeli (margin/border/padding) ve Flexbox Kart Düzeni',
+   desc:'display:flex, justify-content ve align-items kullanarak responsive 3 sütunlu kart satırı tasarla.'},
+  {id:'t_1226_3',date:'2027-01-03',c:'myd',kind:'Kelime Testi',min:25,action:'english',
+   title:'Hafta 1–3 tüm eş anlamlılar tarama ve 10 soruluk karma test',
+   desc:'İki turda da 8/10 üstüne çık.'},
+
+  {id:'t_1227_1',date:'2027-01-04',c:'nyp',kind:'Video ve Pratik',min:65,
+   title:'Ders 96, 97, 98 İzle: Dinamik Bellek (new/delete), Sızıntılar ve Rule of Three',
+   desc:'Heap bellek yönetimi, delete[] ve nesnelerde bellek sızıntısından korunma. Dinamik int* dizi tutan sınıfta Destructor, Deep Copy Constructor ve operator= yaz.',
+   vids:[{n:96,id:'02P5Avazaz0',label:'Ders 96: Dinamik Bellek'},{n:97,id:'IBH8cgfYhaA',label:'Ders 97: Nesnelerde Bellek'},{n:98,id:'V4DbOhQTqD8',label:'Ders 98: Bellek Sızıntıları'}]},
+  {id:'t_1228_1',date:'2027-01-04',c:'nyp',kind:'Bonus Proje',min:45,
+   title:'Ders 102 ve 103 İzle: C++ OOP Otel Uygulaması (Uçtan Uca Tekrar)',
+   desc:'Tüm öğrendiğin OOP konularını tek projede görmek için özet. Eksik kalan konuyu VS Code içinde pekiştir.',
+   vids:[{n:102,id:'b2L_1zfyg0M',label:'Ders 102: Otel Uygulaması 1'},{n:103,id:'TBabxyr-lTA',label:'Ders 103: Otel Uygulaması 2'}]},
+  {id:'t_1229_1',date:'2027-01-04',c:'web',kind:'Sınav Tarzı',min:45,
+   title:'Web: Vize Sonrası Konular (Position/Grid/JS) ve Kod–Çıktı Çizme Pratiği',
+   desc:'Hocanın vizede sorduğu formatta 3 sayfa/tablo kodunun çıktısını kağıda çiz, tarayıcıda kontrol et.'},
+  {id:'t_1229_2',date:'2027-01-04',c:'myd',kind:'Hafta 4 PDF',min:35,action:'english',
+   title:'Hafta 4 PDF: Yeni dersin işaretli kelimelerini ekle ve ezberle',
+   desc:'Yeni haftanın kelimelerini hemen başlat.'},
+
+  // ===== EVRE 4: TÜM DERSLER (5–13 Ocak) =====
+  {id:'t_1230_1',date:'2027-01-05',c:'ola',kind:'Soru Çöz',min:60,
+   title:'Olasılık: Örnek Uzay, Permütasyon, Kombinasyon ve Temel Olasılık (10 soru)',
+   desc:'Kısa formül özeti çıkarıp 10 temel soru çöz.'},
+  {id:'t_1230_2',date:'2027-01-05',c:'yaz',kind:'Konu ve Not',min:50,
+   title:'Yazılım Tasarımı: Yaşam Döngüsü, Süreç Modelleri ve Gereksinim Analizi',
+   desc:'Waterfall, Agile ve Spiral farklarını tablo halinde özetle.'},
+  {id:'t_1230_3',date:'2027-01-05',c:'nyp',kind:'PDF Pratik',min:50,
+   title:'NYP: Hocanın Ders 2 ve 3 PDF örneklerini sıfırdan VS Code içinde yaz',
+   desc:'Referans (&), const nesne, static, friend, iç içe nesne ve 3 kod çıktısı tahmini.'},
+  {id:'t_0101_1',date:'2027-01-05',c:'isg',kind:'Hızlı Okuma',min:35,
+   title:'İSG: 1–3. Hafta Notları Hızlı Okuma',
+   desc:'Temel kavramlar, mevzuat, iş kazası ve meslek hastalıkları.'},
+
+  {id:'t_0102_1',date:'2027-01-06',c:'ola',kind:'Soru Çöz',min:65,
+   title:'Olasılık: Koşullu Olasılık ve Bayes Teoremi (8 soru)',
+   desc:'Sınavda kesin soru gelir; ağaç diyagramıyla 8 farklı Bayes sorusu çöz.'},
+  {id:'t_0102_2',date:'2027-01-06',c:'ele',kind:'Soru ve Devre',min:65,
+   title:'Elektronik: Diyot, Doğrultucu, Zener Diyot ve BJT Transistör Temelleri',
+   desc:'Devre çizimleri ve akım/gerilim denklemleri üzerinden 8 soru çöz.'},
+  {id:'t_0102_3',date:'2027-01-06',c:'nyp',kind:'PDF Pratik',min:55,
+   title:'NYP: Ders 4 PDF (String::operator=, [], (), ++z/z++) baştan kodla',
+   desc:'Hocanın slaytlarındaki en ağır sınav kodu; bakmadan yazabilene kadar pratik yap.'},
+
+  {id:'t_0103_1',date:'2027-01-07',c:'yaz',kind:'Diyagram Çiz',min:60,
+   title:'Yazılım Tasarımı: UML Use Case ve Sınıf (Class) Diyagramı Elle Çiz',
+   desc:'Bir Kütüphane veya Hastane senaryosu için kalem-kağıtla Use Case ve Class diyagramı çiz.'},
+  {id:'t_0103_2',date:'2027-01-07',c:'web',kind:'Mini Proje',min:60,
+   title:'Web: HTML, CSS ve Yeni Konularla 1 Tam Sınav Sayfası Kodla',
+   desc:'Navbar, tablo, form ve kart düzenini tek sayfada temizce yaz.'},
+  {id:'t_0103_3',date:'2027-01-07',c:'myd',kind:'Metin ve Klasik',min:45,action:'english',
+   title:'Hafta 4 metin okuma ve Şıklı / D-Y / Klasik sınav provası',
+   desc:'Tam sınav hızıyla çöz.'},
+
+  {id:'t_0104_1',date:'2027-01-08',c:'ola',kind:'Soru Çöz',min:65,
+   title:'Olasılık: Rastgele Değişkenler (Kesikli/Sürekli), Beklenen Değer ve Varyans',
+   desc:'E(X) ve Var(X) hesaplama sorularından en az 8 tane çöz.'},
+  {id:'t_0104_2',date:'2027-01-08',c:'ele',kind:'Hocanın Soruları',min:65,
+   title:'Elektronik: BJT Kutuplama ve Hocanın Paylaştığı Örnek Sorular',
+   desc:'Vizede hocanın verdiği sorular birebir çıkmıştı; final sorularını adım adım çöz.'},
+  {id:'t_0104_3',date:'2027-01-08',c:'nyp',kind:'PDF Pratik',min:55,
+   title:'NYP: Ders 5 ve 6 PDF (Kalıtım, Scope Masking, using, virtual public)',
+   desc:'İsim araması mı önce gelir erişim denetimi mi? Tüm tuzak örnekleri VS Code içinde test et.'},
+
+  {id:'t_0105_1',date:'2027-01-09',c:'myd',kind:'Hafta 5 PDF',min:45,action:'english',
+   title:'Hafta 5 PDF: İşaretli kelimeleri ekle, ezberle ve 10 soruluk test çöz',
+   desc:'Yeni hafta PDF içeriğini sıcağı sıcağına erit.'},
+  {id:'t_0105_2',date:'2027-01-09',c:'yaz',kind:'Diyagram ve SOLID',min:60,
+   title:'Yazılım Tasarımı: UML Sequence Diyagramı ve SOLID Prensipleri',
+   desc:'5 SOLID ilkesini NYP C++ örnekleriyle bağdaştır (ikisi birbirini besler).'},
+  {id:'t_0105_3',date:'2027-01-09',c:'web',kind:'Kodlama',min:55,
+   title:'Web: Vize sonrası tüm konular tekrar ve hata bulma alıştırmaları',
+   desc:'Derste yapılan tüm örnekleri baştan çalıştır.'},
+
+  {id:'t_0106_1',date:'2027-01-10',c:'ola',kind:'Soru Çöz',min:65,
+   title:'Olasılık: Binom ve Poisson Dağılımları (10 soru)',
+   desc:'Hangi soruda Binom, hangisinde Poisson kullanılır ayırt et.'},
+  {id:'t_0106_2',date:'2027-01-10',c:'nyp',kind:'Sınav Pratiği',min:65,
+   title:'NYP: Vize sorularını ve hocanın lab örneklerini sıfırdan VS Code içinde çöz',
+   desc:'Takıldığın satırları not al.'},
+  {id:'t_0106_3',date:'2027-01-10',c:'isg',kind:'Test Çöz',min:45,
+   title:'İSG: 4–7. Hafta Notları (Risk, KKD, Ergonomi, Yangın/İlk Yardım) ve 30 Test',
+   desc:'Tek oturuşta kalan tüm İSG ünitelerini bitir.'},
+
+  {id:'t_0107_1',date:'2027-01-11',c:'ele',kind:'Devre ve Soru',min:65,
+   title:'Elektronik: FET / MOSFET ve Op-Amp Temelleri ile Devre Soruları',
+   desc:'Eviren ve evirmeyen yükselteç kazanç formüllerini soruyla pekiştir.'},
+  {id:'t_0107_2',date:'2027-01-11',c:'yaz',kind:'Desenler',min:60,
+   title:'Yazılım Tasarımı: Tasarım Desenleri (Singleton, Factory, Observer) ve MVC',
+   desc:'Her desenin ne problem çözdüğünü 2 cümle ve şema ile özetle.'},
+  {id:'t_0107_3',date:'2027-01-11',c:'myd',kind:'Sınav Tekniği',min:45,action:'english',
+   title:'İngilizce: Passive Voice, Bağlaç Avı ve Hafta 5 Metin Okuma',
+   desc:'Teknik metinlerde en çok çıkan edilgen yapıları ve bağlaçları tara.'},
+
+  {id:'t_0108_1',date:'2027-01-12',c:'ola',kind:'Soru Çöz',min:65,
+   title:'Olasılık: Normal Dağılım, Z-Tablosu Okuma ve Tanımlayıcı İstatistik',
+   desc:'Z dönüşümü (z=(x-μ)/σ) ve tablo okuma sorularından 10 tane çöz.'},
+  {id:'t_0108_2',date:'2027-01-12',c:'nyp',kind:'Karma Kodlama',min:65,
+   title:'NYP: Polimorfizm, Abstract Class, Template ve Try/Catch Karma Uygulama',
+   desc:'4 final konusunu tek bir mini C++ programında birleştirip derle.'},
+  {id:'t_0108_3',date:'2027-01-12',c:'web',kind:'Sınav Pratiği',min:50,
+   title:'Web: Çıktı tahmin ve kod düzeltme final provası',
+   desc:'Kağıtta kod yazma pratiği yap (editör otomatik tamamlama olmadan).'},
+
+  {id:'t_0109_1',date:'2027-01-13',c:'ele',kind:'Final Seti',min:75,
+   title:'Elektronik: Hocanın Final İçin Verdiği Tüm Soruları Bakmadan Çöz',
+   desc:'Çözemediğin her soruyu işaretleyip ertesi gün tekrar dene.'},
+  {id:'t_0109_2',date:'2027-01-13',c:'myd',kind:'Büyük Tekrar',min:55,action:'english',
+   title:'İngilizce: Tüm Haftaların Altı Çizili Kelimeleri Büyük Tekrar (20 Soru)',
+   desc:'Hafta 1’den son haftaya kadar eksiksiz kelime taraması.'},
+  {id:'t_0109_3',date:'2027-01-13',c:'isg',kind:'Deneme',min:40,
+   title:'İSG: Çıkmış Test Soruları Genel Deneme',
+   desc:'İSG konularını %90 üstü hazır konuma getir.'},
+
+  // ===== EVRE 5: FİNAL KAMPI (14–17 Ocak) =====
+  {id:'t_0114_1',date:'2027-01-14',c:'nyp',kind:'Final Deneme',min:90,
+   title:'NYP: Süreli Çıkmış Final Denemesi (Kağıda Yaz, VS Code Doğrula) ve Tuzak Avı',
+   desc:'Sınavda bilgisayar yok. Scope masking, private kalıtım, virtual vs non-virtual ve copy ctor sorularını kağıda yazıp VS Code içinde doğrula.'},
+  {id:'t_0114_2',date:'2027-01-14',c:'myd',kind:'Tam Deneme',min:65,action:'english',
+   title:'İngilizce: 1.5–2 Sayfa Metin Üzerinden Zamanlı Tam Sınav Provası',
+   desc:'10 kelime, şıklı, D/Y ve klasik sorular için gerçek sınav süresi tut.'},
+  {id:'t_0114_3',date:'2027-01-14',c:'ola',kind:'Deneme',min:70,
+   title:'Olasılık: Süreli Karma Final Denemesi (Dağılımlar, Bayes ve Z-Tablosu)',
+   desc:'Hesap makinesi ve z-tablosu kullanarak gerçek sınav hızında çöz.'},
+
+  {id:'t_0115_1',date:'2027-01-15',c:'ele',kind:'Final Seti',min:80,
+   title:'Elektronik: Diyot, BJT, FET ve Op-Amp Karma Final Denemesi ve Formül Özeti',
+   desc:'Tüm devre türlerinden 1’er soru çöz, tek sayfalık formül kağıdını netleştir.'},
+  {id:'t_0115_2',date:'2027-01-15',c:'web',kind:'Sınav Provası',min:70,
+   title:'Web: Sıfırdan Kağıtta HTML+CSS Tablo, Form ve Flexbox Sınav Provası',
+   desc:'Syntax hatası yapmadan temiz etiket kapatma ve CSS yazımı.'},
+  {id:'t_0115_3',date:'2027-01-15',c:'yaz',kind:'Vaka ve İSG',min:75,
+   title:'Yazılım Tasarımı: 1 Tam Vaka (UML, SOLID/Desen) ve İSG Son 50 Soru',
+   desc:'Use Case, Class ve Sequence vaka çizimi ile İSG son mevzuat rakamları.'},
+
+  {id:'t_0116_1',date:'2027-01-16',c:'nyp',kind:'Final Özet',min:85,
+   title:'NYP: Kendi C++ Hızlı Referansını Gözden Geçir ve 5 Kritik Sınıfı Yaz',
+   desc:'Sıfırdan başladığın NYP konularına artık hakimsin.'},
+  {id:'t_0116_2',date:'2027-01-16',c:'myd',kind:'Final Özet',min:55,action:'english',
+   title:'İngilizce: Tüm Haftaların Altı Çizili ve Eş Anlamlı Kelimeleri Final Turu',
+   desc:'10 kelime sorusu tam puan için son kontrol.'},
+  {id:'t_0116_3',date:'2027-01-16',c:'ola',kind:'Son Tur',min:70,
+   title:'Olasılık ve Elektronik: En Çok Karıştırılan 10 Soru Tipi ve 1 Sayfalık Özet',
+   desc:'Sınav sabahı bakacağın özet kağıtlarını tamamla.'},
+
+  {id:'t_0117_1',date:'2027-01-17',c:'nyp',kind:'Sınav Arifesi',min:120,
+   title:'Yarınki İlk Final Sınavına Odaklan (%70 Özet ve Çıkmışlar) ve Erken Yat',
+   desc:'Sınav takvimi açıklanınca Dersler sekmesinden tarihleri gir; ilk sınavın hangisiyse bugün sadece onun özetine bakıp erken uyu. Başarılar Maksut.'}
+];
+
+/* ===================== NYP C++ HIZLI KOD ŞABLONLARI ===================== */
+const NYP_CHEAT=[
+  {title:'1. Sınıf, Constructor ve Destructor (Ders 72–75)',code:`class Ogrenci {
+private:
+    string ad;
+    int notu;
+public:
+    Ogrenci(string a = "Adsiz", int n = 0) : ad(a), notu(n) {
+        cout << "Kurucu calisti\\n";
+    }
+    ~Ogrenci() { cout << "Yikici calisti\\n"; }
+    void setNot(int n) { if (n >= 0 && n <= 100) notu = n; }
+    int getNot() const { return notu; } // const metot veriyi degistirmez
+};`},
+  {title:'2. Static Üye, Friend ve this-> (Ders 81–84)',code:`class Kutu {
+    int x;
+public:
+    static int sayac;
+    Kutu(int x) { this->x = x; sayac++; }
+    friend void gizliYaz(const Kutu& k); // private x'e erisir
+};
+int Kutu::sayac = 0; // static uye sinif disinda tanimlanir
+void gizliYaz(const Kutu& k) { cout << k.x << endl; }`},
+  {title:'3. Operatör Aşırı Yükleme ve Deep Copy (Ders 4 PDF)',code:`class Sayi {
+    int v;
+public:
+    Sayi(int x = 0) : v(x) {}
+    Sayi operator+(const Sayi& o) const { return Sayi(v + o.v); }
+    Sayi& operator=(const Sayi& o) { // Kaskad atama: a = b = c
+        if (this != &o) v = o.v;
+        return *this;
+    }
+    Sayi& operator++() { ++v; return *this; }    // ++s (prefix)
+    Sayi operator++(int) { Sayi t=*this; v++; return t; } // s++ (postfix)
+};`},
+  {title:'4. Kalıtım, Virtual ve Diamond Problem (Ders 5–6 PDF)',code:`class Gparent { protected: int g; };
+// virtual public -> Child icinde Gparent'tan YALNIZCA 1 kopya olur!
+class Mother : virtual public Gparent {};
+class Father : virtual public Gparent {};
+class Child  : public Mother, public Father {
+public:
+    void setG(int x) { g = x; } // belirsizlik (ambiguous) hatasi yok!
+};
+// Soyut Sinif (Abstract Class): nesne uretilemez, override zorunlu!
+class Sekil { public: virtual double alan() const = 0; };`},
+  {title:'5. Template ve Try/Catch (Ders 90 ve 95)',code:`template <typename T>
+T maksimum(T a, T b) { return (a > b) ? a : b; }
+
+double bol(double a, double b) {
+    if (b == 0) throw runtime_error("Sifira bolme hatasi!");
+    return a / b;
+}
+// try { cout << bol(10, 0); } catch (const exception& e) { cout << e.what(); }`}
+];
+
+/* ===================== MESLEKİ YABANCI DİL — HAFTA 1 VERİSİ ===================== */
+const ENG_WEEKS=[
+  {
+    id:'w1',
+    title:'Hafta 1: Prompt Types In-Depth',
+    date:'9 Aralık 2026',
+    summary:'7 ana prompt türü (open-ended, closed-ended, exploratory, multi-modal, contextual, procedural, adaptive). Hocanın altını çizdiği ifadeler, kırmızı kelimeler ve parantez içindeki 8 İngilizce eş anlamlısı sınavda 10 kelime sorusunun adayıdır.',
+    words:[
+      {id:'w1_1',en:'digging deeper into',tr:'daha derine inmek, derinlemesine araştırmak',syn:'',tag:'underline',ctx:'Exploratory prompts are especially helpful in digging deeper into datasets.'},
+      {id:'w1_2',en:'concise',tr:'öz, kısa ve öz, özetleyici',syn:'short, brief',tag:'syn',ctx:'Closed-ended is best suited to solicit more specific and concise (short, brief) responses.'},
+      {id:'w1_3',en:'curate',tr:'derlemek, özenle seçip bir araya getirmek',syn:'compile',tag:'syn',ctx:'Commenting on an article can guide how bots and algorithms curate (compile) responses.'},
+      {id:'w1_4',en:'substantial',tr:'önemli ölçüde, büyük, geniş',syn:'large, sizeable',tag:'syn',ctx:'An open-ended prompt can allow the AI substantial (large, sizeable) freedom in its response.'},
+      {id:'w1_5',en:'brevity',tr:'kısalık, özlülük',syn:'shortness',tag:'syn',ctx:'Closed-ended prompts can be useful when accuracy, clarity and brevity (shortness) of text are desirable.'},
+      {id:'w1_6',en:'discursive',tr:'serbest, geniş kapsamlı, ayrıntılı',syn:'free, broad',tag:'syn',ctx:'Exploratory prompts are a dynamic and discursive (free, broad) approach to teaching AI.'},
+      {id:'w1_7',en:'engage',tr:'dahil olmak, katılım sağlamak, meşgul olmak',syn:'involve',tag:'syn',ctx:'They are helpful in contexts that need AI to engage (involve) in careful investigation.'},
+      {id:'w1_8',en:'coherent',tr:'tutarlı, mantıklı',syn:'comprehensible (anlaşılabilir)',tag:'syn',ctx:'...to generate more accurate, coherent (comprehensible), and relevant responses.'},
+      {id:'w1_9',en:'seek',tr:'aramak, hedeflemek, amaçlamak',syn:'look for, search for',tag:'syn',ctx:'Procedural prompts seek (look for, search for) to break down high-level commands.'},
+      {id:'w1_10',en:'walk-through',tr:'adım adım rehber, ayrıntılı inceleme',syn:'',tag:'highlight',ctx:'This chapter details a walk-through of prompt types as employed by computational systems.'},
+      {id:'w1_11',en:'employed',tr:'kullanılan, faydalanılan',syn:'used, utilized',tag:'red',ctx:'...prompt types as employed by computational systems (AI and machine learning).'},
+      {id:'w1_12',en:'dividing',tr:'bölerek, ayırarak',syn:'splitting, separating',tag:'red',ctx:'...dividing them into open-ended, closed-ended, exploratory, multi-modal, and contextual.'},
+      {id:'w1_13',en:'expansive',tr:'kapsamlı, geniş, ayrıntılı',syn:'broad, wide-ranging',tag:'red',ctx:'Open-ended is a prompt that generates more expansive and imaginative responses.'},
+      {id:'w1_14',en:'imaginative',tr:'yaratıcı, hayal gücüne dayalı',syn:'creative',tag:'red',ctx:'...generates more expansive and imaginative responses.'},
+      {id:'w1_15',en:'solicit',tr:'istemek, talep etmek, çekmek',syn:'request, ask for',tag:'red',ctx:'Closed-ended is best suited to solicit more specific and concise responses.'},
+      {id:'w1_16',en:'include',tr:'içermek, kapsamak, dahil etmek',syn:'contain',tag:'red',ctx:'Multi-modal prompts include a combination of text, imagery, and sound.'},
+      {id:'w1_17',en:'convoluted',tr:'karmaşık, dolambaçlı',syn:'complex, intricate',tag:'red',ctx:'Often, these prompts can be the most convoluted and complex.'},
+      {id:'w1_18',en:'leveraged / leveraging',tr:'etkin biçimde kullanmak, yararlanmak',syn:'utilized, taking advantage of',tag:'underline',ctx:'By leveraging the context from previous interactions or external sources...'},
+      {id:'w1_19',en:'context-relevant',tr:'bağlamla ilgili, konuya uygun',syn:'situational',tag:'red',ctx:'Contextual prompts help systems provide more context-relevant or situational responses.'},
+      {id:'w1_20',en:'situational',tr:'duruma özgü, durumsal',syn:'context-dependent',tag:'red',ctx:'...provide more context-relevant or situational responses.'},
+      {id:'w1_21',en:'briefly touches upon',tr:'kısaca değinmek',syn:'mentions briefly',tag:'red',ctx:'It also briefly touches upon other less-used but still impactful prompt types.'},
+      {id:'w1_22',en:'diverse',tr:'çeşitli, farklı türden',syn:'varied, different',tag:'highlight',ctx:'Diverse data inputs with multi-modal prompts / benefit from more diverse and deeper data.'},
+      {id:'w1_23',en:'enhancing',tr:'geliştirme, iyileştirme, artırma',syn:'improving',tag:'red',ctx:'Enhancing accurate responses with contextual prompts.'},
+      {id:'w1_24',en:'intended',tr:'amaçlanan, kastedilen',syn:'meant, designed',tag:'underline',ctx:'Closed-ended prompts are intended to cause the agent to return a specific binary answer.'},
+      {id:'w1_25',en:'the agent',tr:'yapay zekâ etmeni / yazılım aracısı',syn:'AI system',tag:'underline',ctx:'...intended to cause the agent to return a specific, often short binary answer.'},
+      {id:'w1_26',en:'structured answers',tr:'yapılandırılmış yanıtlar',syn:'organized responses',tag:'underline',ctx:'Closed-ended prompts provide structured answers specifically intended to have high-accuracy.'},
+      {id:'w1_27',en:'high-accuracy',tr:'yüksek doğruluk, yüksek kesinlik',syn:'precision',tag:'underline',ctx:'...specifically intended to have high-accuracy and short and specific text.'},
+      {id:'w1_28',en:'clarity',tr:'netlik, açıklık',syn:'clearness',tag:'red',ctx:'...when accuracy, clarity and brevity (shortness) of text are desirable.'},
+      {id:'w1_29',en:'desirable',tr:'arzu edilen, istenen',syn:'wanted, preferred',tag:'red',ctx:'...when accuracy, clarity and brevity of text are desirable.'},
+      {id:'w1_30',en:'tends to',tr:'eğilimindedir, meyleder',syn:'is inclined to',tag:'red',ctx:'...approach to teaching AI that tends to be open-ended, comparative, and interrogative.'},
+      {id:'w1_31',en:'comparative',tr:'karşılaştırmalı',syn:'',tag:'red',ctx:'...tends to be open-ended, comparative, and interrogative.'},
+      {id:'w1_32',en:'interrogative',tr:'sorgulayıcı, soru soran',syn:'questioning',tag:'red',ctx:'...open-ended, comparative, and interrogative.'},
+      {id:'w1_33',en:'straightforward manner',tr:'doğrudan, anlaşılır biçimde',syn:'direct way',tag:'red',ctx:'In contrast to closed-ended prompts, which ask for specific information in a straightforward manner...'},
+      {id:'w1_34',en:'encourage',tr:'teşvik etmek, cesaretlendirmek',syn:'promote, motivate',tag:'red',ctx:'...open-ended prompts, which encourage the model to exercise imagination and creativity.'},
+      {id:'w1_35',en:'exercise',tr:'kullanmak, uygulamak, çalıştırmak',syn:'apply, use',tag:'red',ctx:'...encourage the model to exercise imagination and creativity.'},
+      {id:'w1_36',en:'investigation',tr:'inceleme, araştırma, soruşturma',syn:'examination',tag:'red',ctx:'...need AI to engage in careful investigation, comparison and analysis.'},
+      {id:'w1_37',en:'combining different modalities',tr:'farklı girdi kiplerini/türlerini birleştirmek',syn:'',tag:'underline',ctx:'Combining different modalities of input allows AI to benefit from more diverse and deeper data.'},
+      {id:'w1_38',en:'nuanced',tr:'incelikli, ince ayrıntılı, nüanslı',syn:'subtle, detailed',tag:'highlight',ctx:'...enabling more nuanced and sophisticated applications than a single modality alone.'},
+      {id:'w1_39',en:'sophisticated',tr:'gelişmiş, karmaşık, sofistike',syn:'advanced, refined',tag:'highlight',ctx:'...more nuanced and sophisticated applications.'},
+      {id:'w1_40',en:'incorporating',tr:'dahil ederek, bünyesine katarak',syn:'integrating, including',tag:'underline',ctx:'Contextual prompts represent a sophisticated approach by incorporating relevant external or prior context.'},
+      {id:'w1_41',en:'external / prior',tr:'harici (dış) / önceki (daha önceki)',syn:'outside / previous',tag:'underline',ctx:'...by incorporating relevant external or prior context to generate more accurate responses.'},
+      {id:'w1_42',en:'particularly valuable',tr:'özellikle değerli',syn:'especially useful',tag:'underline',ctx:'These prompts are particularly valuable in applications where understanding the ongoing context is crucial.'},
+      {id:'w1_43',en:'crucial',tr:'çok önemli, kritik, hayati',syn:'critical, vital',tag:'highlight',ctx:'...where understanding the ongoing context is crucial, such as conversational AI systems.'},
+      {id:'w1_44',en:'aligned',tr:'uyumlu, paralel, hizalanmış',syn:'matched, consistent',tag:'red',ctx:'...deliver responses that are more aligned with the specific needs and expectations of the user.'},
+      {id:'w1_45',en:'specific needs & expectations',tr:'belirli ihtiyaçlar ve beklentiler',syn:'',tag:'underline',ctx:'...more aligned with the specific needs and expectations of the user.'},
+      {id:'w1_46',en:'break down',tr:'parçalara ayırmak, alt adımlara bölmek',syn:'decompose, split',tag:'underline',ctx:'Procedural prompts seek to break down high-level commands into a series of procedures or steps.'},
+      {id:'w1_47',en:'high-level commands',tr:'üst düzey komutlar',syn:'',tag:'underline',ctx:'...break down high-level commands into a series of procedures or steps.'},
+      {id:'w1_48',en:'preparatory steps',tr:'hazırlık (ön hazırlık) adımları',syn:'initial steps',tag:'underline',ctx:'The first steps are the preparatory steps (such as identifying security needs).'},
+      {id:'w1_49',en:'encrypting',tr:'şifreleme',syn:'encoding securely',tag:'red',ctx:'...the middle steps are the actual steps (such as setting up firewalls, encrypting data).'},
+      {id:'w1_50',en:'technical expertise',tr:'teknik uzmanlık',syn:'technical skill/knowledge',tag:'underline',ctx:'Anyone with the right kind of technical expertise could perform this exact task.'},
+      {id:'w1_51',en:'perform',tr:'gerçekleştirmek, yerine getirmek',syn:'execute, carry out',tag:'red',ctx:'Anyone with the right kind of technical expertise could perform this exact task.'},
+      {id:'w1_52',en:'alter on the fly',tr:'anında / çalışma sırasında değişmek',syn:'change dynamically',tag:'highlight',ctx:'While static prompts remain fixed and unchanging, adaptive prompts alter on the fly.'}
+    ],
+    passages:[
+      {head:'1. Overview, Open-Ended ve Closed-Ended Prompts',
+       en:'This chapter details a {{walk-through}} of prompt types as {{employed}} by computational systems (for example, artificial intelligence and machine learning), {{dividing}} them into open-ended, closed-ended, exploratory, multi-modal, and contextual. An open-ended prompt generates more {{expansive}} and {{imaginative}} responses and allows the AI {{substantial}} (large, sizeable) freedom. In contrast, closed-ended prompts, one of the basic types of interfaces for AI interaction, are {{intended}} to cause {{the agent}} to return a specific, often short binary answer. They provide {{structured answers}} with {{high-accuracy}} and are useful when accuracy, {{clarity}}, and {{brevity}} (shortness) are {{desirable}}.',
+       tr:'Bu bölüm, hesaplamalı sistemler (yapay zekâ ve makine öğrenimi) tarafından kullanılan istem (prompt) türlerinin adım adım bir incelemesini sunar ve bunları açık uçlu, kapalı uçlu, keşifsel, çok modlu ve bağlamsal olarak ayırır. Açık uçlu istemler daha kapsamlı ve yaratıcı yanıtlar üretir, yapay zekâya önemli ölçüde özgürlük tanır. Buna karşılık kapalı uçlu istemler etmenin belirli, genellikle kısa ve ikili bir yanıt döndürmesini amaçlar; doğruluk, netlik ve kısalığın istendiği durumlarda yüksek doğruluklu yapılandırılmış yanıtlar verir.'},
+      {head:'2. Exploratory ve Multi-Modal Prompts',
+       en:'Exploratory prompts are a dynamic and {{discursive}} (free, broad) approach that {{tends to}} be open-ended, {{comparative}}, and {{interrogative}}. They are especially helpful in {{digging deeper into}} datasets and in contexts that need AI to {{engage}} (involve) in careful {{investigation}}, comparison, and analysis. Meanwhile, multi-modal prompts {{include}} a combination of text, imagery, and sound (such as a JPG or a WAV file). {{combining different modalities}} of input allows AI to benefit from more {{diverse}} and deeper data, enabling more {{nuanced}} and {{sophisticated}} applications than a single data modality alone, though they can be the most {{convoluted}} and complex.',
+       tr:'Keşifsel istemler açık uçlu, karşılaştırmalı ve sorgulayıcı olma eğilimindeki dinamik ve geniş kapsamlı bir yaklaşımdır; özellikle veri setlerinin derinine inmede ve dikkatli inceleme/analiz gerektiren durumlarda faydalıdır. Çok modlu istemler ise metin, görüntü ve sesin birleşimini (JPG veya WAV gibi) içerir. Farklı girdi kiplerini birleştirmek daha çeşitli ve derin veriden faydalanarak daha incelikli ve gelişmiş uygulamalar sağlar, ancak en karmaşık tür de olabilirler.'},
+      {head:'3. Contextual Prompts',
+       en:'Contextual prompts represent a sophisticated approach to AI interaction by {{incorporating}} relevant {{external / prior}} context to generate more accurate, {{coherent}} (comprehensible), and relevant responses. These prompts are {{particularly valuable}} in applications where understanding the ongoing context is {{crucial}}, such as conversational AI systems, customer service platforms, and personalized content delivery. By {{leveraged / leveraging}} the context from previous interactions or external sources, contextual prompts allow AI to deliver responses that are more {{aligned}} with the {{specific needs & expectations}} of the user; for example, commenting on an article can guide how algorithms {{curate}} (compile) responses.',
+       tr:'Bağlamsal istemler daha doğru, tutarlı (anlaşılabilir) ve ilgili yanıtlar için harici veya önceki bağlamı dahil eder. Sohbet tabanlı yapay zekâ, müşteri hizmetleri ve kişiselleştirilmiş içerik sunumu gibi devam eden bağlamın kritik olduğu yerlerde özellikle değerlidir. Önceki etkileşimlerden yararlanarak kullanıcının belirli ihtiyaçları ve beklentileriyle daha uyumlu yanıtlar sunar; örneğin bir makaleye yorum yapmak algoritmaların yanıtları nasıl derleyeceğine yön verir.'},
+      {head:'4. Procedural ve Adaptive Prompts',
+       en:'Procedural prompts {{seek}} (look for, search for) to {{break down}} {{high-level commands}} into a series of procedures or steps in sequential order: the first steps are {{preparatory steps}} (such as identifying security needs), the middle steps are the actual steps (such as setting up firewalls and {{encrypting}} data), and the final steps end in a clear instruction so anyone with the right {{technical expertise}} could {{perform}} the exact task. Finally, adaptive prompts are the most flexible and responsive form: while static prompts remain fixed, adaptive prompts {{alter on the fly}} as the AI adapts to changing context, helpful for tutors, adaptive learning systems, and real-time decision support.',
+       tr:'Prosedürel istemler üst düzey komutları sıralı adımlara bölmeyi hedefler: ilk adımlar hazırlık adımlarıdır (güvenlik ihtiyaçlarını belirleme gibi), orta adımlar asıl adımlardır (güvenlik duvarı kurma, veri şifreleme gibi) ve son adımlar teknik uzmanlığa sahip herkesin görevi gerçekleştirebileceği net talimatla biter. Uyarlanabilir (adaptive) istemler ise en esnek türdür: statik istemler sabit kalırken adaptive istemler değişen bağlama göre anında değişir.'}
+    ],
+    compare:[
+      ['Open-ended','Açık uçlu','Kapsamlı, yaratıcı (expansive, imaginative), geniş özgürlük','Hikâye, beyin fırtınası, serbest metin'],
+      ['Closed-ended','Kapalı uçlu','Kısa, öz (concise), ikili (binary), yüksek doğruluk','Evet/Hayır, kesin ve yapılandırılmış yanıt'],
+      ['Exploratory','Keşifsel','Geniş kapsamlı (discursive), karşılaştırmalı, sorgulayıcı','Veri setlerinin derinine inme (digging deeper)'],
+      ['Multi-modal','Çok modlu','Metin, görsel (JPG) ve ses (WAV) birleşimi','Karmaşık ama incelikli ve gelişmiş uygulamalar'],
+      ['Contextual','Bağlamsal','Önceki (prior) veya dış (external) bağlamı dahil etme','Sohbet botları, müşteri hizmetleri, kişiselleştirme'],
+      ['Procedural','Prosedürel','Üst düzey komutu hazırlık, asıl ve son adımlara bölme','Firewall kurma, veri şifreleme, adım adım rehber'],
+      ['Adaptive','Uyarlanabilir','Statik değil; etkileşim sırasında anında değişir (alter on the fly)','Öğretici sistemler (tutors), gerçek zamanlı karar desteği']
+    ],
+    exam:{
+      mcq:[
+        {q:'1. Which prompt type is best suited when accuracy, clarity, and brevity are desirable?',opts:['Open-ended prompts','Closed-ended prompts','Exploratory prompts','Multi-modal prompts'],ans:1,exp:'Sayfa 4: Closed-ended prompts accuracy, clarity ve brevity (shortness) istendiğinde en uygundur.'},
+        {q:'2. What synonym did the instructor explicitly give for "curate"?',opts:['Divide','Compile','Encrypt','Solicit'],ans:1,exp:'Sayfa 2: "curate (compile) responses for the readers."'},
+        {q:'3. Which prompt type accepts inputs such as a JPG or a WAV file?',opts:['Procedural prompts','Contextual prompts','Multi-modal prompts','Adaptive prompts'],ans:2,exp:'Sayfa 5: Multi-modal prompts farklı medya türlerine (JPG, WAV) izin verir.'},
+        {q:'4. "Setting up firewalls" and "encrypting data" belong to which stage of a procedural prompt?',opts:['Preparatory (first) steps','Actual (middle) steps','Final steps','Static prompts'],ans:1,exp:'Sayfa 8: Middle steps = actual steps (setting up firewalls, encrypting data).'},
+        {q:'5. Why are contextual prompts particularly valuable in conversational AI?',opts:['They only return binary answers','They incorporate external or prior context to deliver aligned responses','They require audio files','They stay fixed and static'],ans:1,exp:'Sayfa 6–7: Önceki/dış bağlamı dahil ederek kullanıcı ihtiyaçlarına uyumlu yanıtlar üretir.'},
+        {q:'6. How do adaptive prompts differ from static prompts?',opts:['Static prompts change dynamically','Adaptive prompts alter on the fly as context changes','Adaptive prompts cannot evolve','Static prompts are used for tutors'],ans:1,exp:'Sayfa 9: Static sabit kalır; adaptive prompts "alter on the fly".'}
+      ],
+      tf:[
+        {q:'1. Open-ended prompts typically provide highly structured text with little freedom.',ans:false,exp:'Yanlış: Open-ended prompts "free form text with little structure" ve "substantial freedom" verir.'},
+        {q:'2. Exploratory prompts tend to be open-ended, comparative, and interrogative.',ans:true,exp:'Doğru: Sayfa 4 içinde aynen geçiyor.'},
+        {q:'3. Multi-modal prompts are usually the simplest and least convoluted type.',ans:false,exp:'Yanlış: Sayfa 2: "often, these prompts can be the most convoluted and complex."'},
+        {q:'4. In the text, "coherent" is paired with the synonym "comprehensible".',ans:true,exp:'Doğru: Sayfa 6: "coherent (comprehensible)".'},
+        {q:'5. Identifying security needs is an example of preparatory (first) steps.',ans:true,exp:'Doğru: Sayfa 8: "the first steps are the preparatory steps (such as identifying security needs)".'},
+        {q:'6. The next chapter will start discussing tokens and how they impact prompts.',ans:true,exp:'Doğru: Sayfa 10 Conclusion.'}
+      ],
+      classic:[
+        {q:'1. What is the main difference between open-ended and closed-ended prompts? (2–3 cümle İngilizce)',sample:'Open-ended prompts give AI substantial freedom to generate expansive and imaginative responses. In contrast, closed-ended prompts solicit specific, concise (short), structured answers with high accuracy.'},
+        {q:'2. Why is combining different modalities of input beneficial in multi-modal prompts?',sample:'It allows AI to benefit from more diverse and deeper data, enabling more nuanced and sophisticated applications than using a single data modality alone.'},
+        {q:'3. Name two applications where contextual prompts are particularly valuable.',sample:'Conversational AI systems, customer service platforms, and personalized content delivery (ikisi yeterli).'},
+        {q:'4. Explain the three stages of procedural prompts with examples from the text.',sample:'1) Preparatory steps (identifying security needs), 2) Actual/middle steps (setting up firewalls, encrypting data), 3) Final steps (clear instruction like an instruction manual).'},
+        {q:'5. Türkçeye çevir: "By leveraging the context from previous interactions or external sources, contextual prompts allow AI to deliver responses that are more aligned with the specific needs and expectations of the user."',sample:'Önceki etkileşimlerden veya harici kaynaklardan gelen bağlamdan yararlanarak, bağlamsal istemler yapay zekânın kullanıcının belirli ihtiyaçları ve beklentileriyle daha uyumlu yanıtlar sunmasına olanak tanır.'}
+      ]
+    }
+  },
+  {
+    id:'w2',
+    title:'Hafta 2: Tokens ve Tokenization',
+    date:'16 Aralık 2026',
+    summary:'Token kavramı (atomik metin birimi), tokenizasyon süreci, eski NLP modelleri (pre-GPT-4) ile modern alt-kelime (sub-word: BERT, GPT-4) tokenizasyonu farkı ve maliyet/verimlilik ilişkisi. Hocanın parantez içinde verdiği 10 eş anlamlı sınavda garanti soru adayıdır.',
+    words:[
+      {id:'w2_1',en:'sketches',tr:'taslağını çizmek, ana hatlarıyla özetlemek',syn:'outline, plan, draw',tag:'syn',ctx:'This chapter explains what tokens are and sketches (outline, plan, draw) the function they play.'},
+      {id:'w2_2',en:'illustrates',tr:'örneklemek, göstermek, açıklamak',syn:'shows, prove, point out',tag:'syn',ctx:'Then it describes the process of tokenizing text and illustrates (shows, prove, point out) it with examples.'},
+      {id:'w2_3',en:'convey',tr:'iletmek, aktarmak, ifade etmek',syn:'bear, give, suggest',tag:'syn',ctx:'...examples in different languages to convey (bear, give, suggest) the degree of that versatility.'},
+      {id:'w2_4',en:'insight',tr:'içgörü, kavrayış, derin anlayış',syn:'understanding',tag:'syn',ctx:'...while you do not need to manually perform the process, it is good to have insight (understanding) as to how it works.'},
+      {id:'w2_5',en:'contemporary',tr:'çağdaş, güncel, günümüz',syn:'present, ongoing, current',tag:'syn',ctx:'In contemporary (present, ongoing, current) AI systems, especially those employed in NLP...'},
+      {id:'w2_6',en:'constituent',tr:'bileşen, oluşturan temel parça',syn:'basic, element, part',tag:'syn',ctx:'An AI model tasked with understanding this sentence will break the text down into smaller constituent (basic, element, part) parts.'},
+      {id:'w2_7',en:'analogous',tr:'benzer, paralel',syn:'similar',tag:'syn',ctx:'It is somewhat analogous (similar) to breaking a larger word down into its subelements.'},
+      {id:'w2_8',en:'blunter',tr:'daha kaba, düz, doğrudan',syn:'direct',tag:'syn',ctx:'These early NLP models (pre-GPT-4) treated tokens in a much blunter (direct) way than current models.'},
+      {id:'w2_9',en:'inflections',tr:'kelime çekimleri, biçim değişiklikleri',syn:'variations',tag:'syn',ctx:'This caused problems with unseen words, misspellings, and languages with large inflections (variations).'},
+      {id:'w2_10',en:'utterances',tr:'sözler, ifadeler, söylemler',syn:'remarks',tag:'syn',ctx:'In contrast, the previous passage includes no state-changing utterances (remarks) at all.'},
+      {id:'w2_11',en:'conceptually and practically',tr:'kavramsal ve pratik olarak',syn:'',tag:'highlight',ctx:'...sketches the function they play, conceptually and practically, in machine-learning environments.'},
+      {id:'w2_12',en:'atomic unit of text',tr:'metnin atomik (en küçük) birimi',syn:'',tag:'highlight',ctx:'...the term token is used to describe an atomic unit of text.'},
+      {id:'w2_13',en:'provides',tr:'sağlamak, sunmak',syn:'supplies, gives',tag:'highlight',ctx:'...provides readers with a structured framework for developing a further-reaching, more granular understanding.'},
+      {id:'w2_14',en:'further-reaching',tr:'daha geniş kapsamlı, ileriye dönük',syn:'broader',tag:'highlight',ctx:'...developing a further-reaching, more granular understanding of how these powerful AI models actually think.'},
+      {id:'w2_15',en:'granular',tr:'ayrıntılı, ince taneli, detaylı',syn:'detailed',tag:'highlight',ctx:'...a further-reaching, more granular understanding of how these powerful AI models actually think.'},
+      {id:'w2_16',en:'course-correct',tr:'rotayı düzeltmek, gidişatı düzeltmek',syn:'adjust, fix direction',tag:'highlight',ctx:'...and how we can course-correct when we do (not) like AI’s solution.'},
+      {id:'w2_17',en:'eventually',tr:'sonunda, nihayetinde',syn:'ultimately, finally',tag:'highlight',ctx:'Tokens also will eventually tie into the cost of running AI systems.'},
+      {id:'w2_18',en:'overview',tr:'genel bakış, özet',syn:'summary',tag:'highlight',ctx:'Overview of tokenization in artificial intelligence models.'},
+      {id:'w2_19',en:'cascade',tr:'zincirleme ilerlemek, kademeli aktarmak',syn:'chain, flow',tag:'highlight',ctx:'...which in turn will cascade into further units, ad infinitum.'},
+      {id:'w2_20',en:'ad infinitum',tr:'sonsuza kadar, bitmeksizin',syn:'endlessly, forever',tag:'highlight',ctx:'...which in turn will cascade into further units, ad infinitum.'},
+      {id:'w2_21',en:'intelligible',tr:'anlaşılır, kavranabilir',syn:'comprehensible, clear',tag:'highlight',ctx:'...a very efficient collection of non-state changing units in intelligible order.'},
+      {id:'w2_22',en:'efficiency',tr:'verimlilik, etkinlik',syn:'',tag:'underline',ctx:'...outlines the implications of such constraints on prompt design and the efficiency of AI systems in general.'},
+      {id:'w2_23',en:'core',tr:'çekirdek, öz, temel',syn:'center, essence',tag:'underline',ctx:'Talking to the details of tokens at the core of AI models...'},
+      {id:'w2_24',en:'tie into',tr:'bağlantılı olmak, ilişkilendirilmek',syn:'connect to, relate to',tag:'underline',ctx:'Tokens also will eventually tie into the cost of running AI systems.'},
+      {id:'w2_25',en:'consider',tr:'ele almak, düşünmek, göz önünde bulundurmak',syn:'think about',tag:'underline',ctx:'Consider a sentence like: The quick brown fox jumps over the lazy dog.'},
+      {id:'w2_26',en:'unseen words',tr:'daha önce görülmemiş kelimeler',syn:'novel words',tag:'underline',ctx:'This caused problems with unseen words, misspellings, and languages with large inflections.'},
+      {id:'w2_27',en:'misspellings',tr:'yazım hataları',syn:'typos',tag:'underline',ctx:'This caused problems with unseen words, misspellings, and languages with large inflections.'},
+      {id:'w2_28',en:'sub-word tokenization',tr:'alt-kelime belirteçleme',syn:'',tag:'underline',ctx:'Modern systems use more nuanced tokenization, employing a method called sub-word tokenization.'},
+      {id:'w2_29',en:'expressing',tr:'ifade etmek',syn:'conveying',tag:'underline',ctx:'In expressing the meaning of the word unhappiness, it might tokenize it as un-, happy, and -ness.'},
+      {id:'w2_30',en:'indicate',tr:'göstermek, işaret etmek',syn:'show, point to',tag:'underline',ctx:'With a small number of tokens and with a few extras to indicate links between words...'},
+      {id:'w2_31',en:'parse',tr:'ayrıştırmak, çözümlemek',syn:'analyze, break down',tag:'underline',ctx:'...this approach offers flexibility: the model can parse new words by building up from the element that is familiar to it.'},
+      {id:'w2_32',en:'manageable pieces',tr:'yönetilebilir parçalar',syn:'manageable chunks',tag:'underline',ctx:'...used during the input of prompts to break broad information down into manageable pieces.'},
+      {id:'w2_33',en:'explains',tr:'açıklamak, izah etmek',syn:'',tag:'red',ctx:'This chapter explains what tokens are and sketches the function they play.'},
+      {id:'w2_34',en:'tokens',tr:'belirteçler, metin birimleri',syn:'atomic units',tag:'red',ctx:'This chapter explains what tokens are.'},
+      {id:'w2_35',en:'environments',tr:'ortamlar, çevreler',syn:'',tag:'red',ctx:'...in machine-learning environments for processing and producing responses.'},
+      {id:'w2_36',en:'processing',tr:'işleme, veri işleme',syn:'',tag:'red',ctx:'...for processing and producing responses.'},
+      {id:'w2_37',en:'producing',tr:'üretme, oluşturma',syn:'generating',tag:'red',ctx:'...for processing and producing responses.'},
+      {id:'w2_38',en:'describes',tr:'tanımlamak, betimlemek',syn:'',tag:'red',ctx:'Then it describes the process of tokenizing text.'},
+      {id:'w2_39',en:'versatility',tr:'çok yönlülük, esneklik',syn:'flexibility',tag:'red',ctx:'...to convey the degree of that versatility but also how tokens relate to processor load.'},
+      {id:'w2_40',en:'load',tr:'yük, işlem yükü',syn:'burden, workload',tag:'red',ctx:'...how tokens relate to processor load.'},
+      {id:'w2_41',en:'elaborates',tr:'ayrıntılandırmak, detaylandırmak',syn:'expands on',tag:'red',ctx:'The chapter also elaborates on the constraints of tokens.'},
+      {id:'w2_42',en:'constraints',tr:'kısıtlamalar, sınırlar',syn:'limitations',tag:'red',ctx:'The chapter also elaborates on the constraints of tokens, such as the token limitations of GPT-4.'},
+      {id:'w2_43',en:'outlines',tr:'ana hatlarını çizmek, özetlemek',syn:'sketches',tag:'red',ctx:'...and outlines the implications of such constraints on prompt design.'},
+      {id:'w2_44',en:'implications',tr:'çıkarımlar, olası sonuçlar, etkiler',syn:'consequences',tag:'red',ctx:'...outlines the implications of such constraints on prompt design and efficiency.'},
+      {id:'w2_45',en:'tasked',tr:'görevlendirilmiş',syn:'assigned',tag:'red',ctx:'An AI model tasked with understanding and operating on this sentence...'},
+      {id:'w2_46',en:'distinct',tr:'ayrı, belirgin, kendine özgü',syn:'separate, unique',tag:'red',ctx:'Cheese and Burger: each one has a distinct meaning.'},
+      {id:'w2_47',en:'receive',tr:'almak, teslim almak',syn:'',tag:'red',ctx:'So, what happens is the models receive those small chunks, not as a paragraph or a sentence but as a stream of tokens.'},
+      {id:'w2_48',en:'stream',tr:'akış, dizi',syn:'sequence, flow',tag:'red',ctx:'...not as a paragraph or a sentence but as a stream of tokens.'},
+      {id:'w2_49',en:'ingested',tr:'sisteme alınmış, içeri aktarılmış',syn:'taken in, absorbed',tag:'red',ctx:'Natural language is ingested in the form of text through characters, etc.'},
+      {id:'w2_50',en:'immediately',tr:'hemen, derhal, anında',syn:'instantly',tag:'red',ctx:'...and these characters or groups of them are immediately processed with tokenization.'},
+      {id:'w2_51',en:'linguistic',tr:'dilbilimsel, dilsel',syn:'',tag:'red',ctx:'...tokenization, a linguistic strategy to convert a string of text into a data structure.'},
+      {id:'w2_52',en:'convert',tr:'dönüştürmek, çevirmek',syn:'transform',tag:'red',ctx:'...a linguistic strategy to convert a string of text into a data structure that machine can better handle.'},
+      {id:'w2_53',en:'handle',tr:'işlemek, yönetmek, ele almak',syn:'manage, process',tag:'red',ctx:'...a data structure that machine can better handle.'},
+      {id:'w2_54',en:'treated',tr:'ele almak, muamele etmek',syn:'handled',tag:'red',ctx:'These early NLP models (pre-GPT-4) treated tokens in a much blunter way.'},
+      {id:'w2_55',en:'separate',tr:'ayrı, bağımsız',syn:'distinct',tag:'red',ctx:'...usually seeing every word as a separate token.'},
+      {id:'w2_56',en:'semantic',tr:'anlamsal, anlamla ilgili',syn:'meaning-related',tag:'red',ctx:'...with the semantic value of each word being purely independent of the others.'},
+      {id:'w2_57',en:'caused',tr:'neden olmak, yol açmak',syn:'led to',tag:'red',ctx:'This caused problems with unseen words, misspellings, and inflections.'},
+      {id:'w2_58',en:'range',tr:'çeşitlilik, yelpaze, aralık',syn:'variety',tag:'red',ctx:'...where one word can have a whole range of forms depending on context.'},
+      {id:'w2_59',en:'depending',tr:'bağlı olarak',syn:'relying on',tag:'red',ctx:'...a whole range of forms depending on context.'},
+      {id:'w2_60',en:'essential',tr:'temel, zorunlu, vazgeçilmez',syn:'vital, crucial',tag:'red',ctx:'In this chapter, we learned about tokenization, which is essential to the design, scaling, and specialization of AI models.'},
+      {id:'w2_61',en:'reviewed',tr:'gözden geçirmek, incelemek',syn:'examined',tag:'red',ctx:'We reviewed examples of tokens and focused on critical guidelines.'},
+      {id:'w2_62',en:'focused on',tr:'odaklanmak',syn:'concentrated on',tag:'red',ctx:'We reviewed examples of tokens and focused on critical guidelines.'},
+      {id:'w2_63',en:'guidelines',tr:'yönergeler, kılavuz ilkeler',syn:'rules, principles',tag:'red',ctx:'...focused on critical guidelines to keep in mind when creating your own custom prompts.'},
+      {id:'w2_64',en:'craft',tr:'özenle oluşturmak, tasarlamak',syn:'create, design',tag:'red',ctx:'In the next chapter, we will take what we have learned and start to craft prompts with a focus on efficiency.'},
+      {id:'w2_65',en:'scale',tr:'ölçek, büyük ölçek',syn:'',tag:'red',ctx:'Efficient prompts give us an overall lower cost basis when managing AI systems at scale.'},
+      {id:'w2_66',en:'subscription',tr:'abonelik',syn:'',tag:'red',ctx:'...or even if you have a subscription to an AI service and want to maximize your spend.'}
+    ],
+    passages:[
+      {head:'1. Introduction: Tokens, Constraints & Cost',
+       en:'This chapter {{explains}} what {{tokens}} are and {{sketches}} (outline, plan, draw) the function they play, {{conceptually and practically}}, in machine-learning {{environments}} for {{processing}} and {{producing}} responses. Then it {{describes}} the process of tokenizing text and {{illustrates}} (shows, prove, point out) it with examples in different languages to {{convey}} (bear, give, suggest) the degree of that {{versatility}} and how tokens relate to processor {{load}}. It also {{elaborates}} on the {{constraints}} of tokens (such as GPT-4 limitations) and {{outlines}} the {{implications}} on prompt design and {{efficiency}}. Talking to the details at the {{core}} of AI models {{provides}} a structured framework for a {{further-reaching}}, more {{granular}} understanding and shows how we can {{course-correct}}. Tokens will {{eventually}} {{tie into}} the cost of running AI systems, so it is good to have {{insight}} (understanding) as to how tokenization works.',
+       tr:'Bu bölüm tokenların (belirteçlerin) ne olduğunu açıklar ve makine öğrenimi ortamlarında yanıtları işleme ve üretmede kavramsal ve pratik olarak oynadıkları işlevi ana hatlarıyla çizer. Ardından metni belirteçlere ayırma sürecini tanımlar ve bu çok yönlülüğü ile işlemci yüküyle ilişkisini aktarmak için farklı dillerden örneklerle gösterir. Ayrıca GPT-4 gibi modellerdeki token kısıtlamalarını detaylandırır ve bunların istem tasarımı ile verimlilik üzerindeki etkilerini özetler. Yapay zekâ modellerinin çekirdeğindeki token ayrıntıları daha geniş kapsamlı ve ince taneli bir anlayış ile yanlış gidişatı düzeltme imkânı sunar. Tokenlar nihayetinde maliyetle bağlantılıdır; bu yüzden nasıl çalıştığına dair kavrayışa sahip olmak faydalıdır.'},
+      {head:'2. Definition & Role of Tokens in AI',
+       en:'In {{contemporary}} (present, ongoing, current) AI systems, especially those employed in NLP, the term token is used to describe an {{atomic unit of text}}. {{consider}} a sentence like "The quick brown fox jumps over the lazy dog." An AI model {{tasked}} with understanding this sentence will break the text down into smaller {{constituent}} (basic, element, part) parts. It is {{analogous}} (similar) to breaking "Cheeseburger" into "Cheese" and "Burger", where each has a {{distinct}} meaning. Models {{receive}} these small chunks as a {{stream}} of tokens. Natural language is {{ingested}} as text and {{immediately}} processed with tokenization, a {{linguistic}} strategy to {{convert}} a string of text into a data structure that a machine can better {{handle}}.',
+       tr:'Günümüz yapay zekâ sistemlerinde, özellikle doğal dil işlemede (NLP), token terimi metnin en küçük (atomik) birimini tanımlamak için kullanılır. Bir cümleyi anlamakla görevlendirilmiş bir yapay zekâ modeli, metni daha küçük bileşen parçalara ayırır. Bu durum "Cheeseburger" kelimesini her biri ayrı anlama sahip "Cheese" ve "Burger" parçalarına bölmeye benzer. Modeller bu küçük parçaları bir token akışı olarak alır. Doğal dil, metin biçiminde sisteme alınır ve makinenin daha iyi işleyebileceği bir veri yapısına dönüştürmek için dilbilimsel bir strateji olan tokenizasyonla anında işlenir.'},
+      {head:'3. Early NLP Models vs Modern Sub-Word Tokenization',
+       en:'{{overview}} of tokenization: early NLP models (pre-GPT-4) {{treated}} tokens in a much {{blunter}} (direct) way, seeing every word as a {{separate}} token with its {{semantic}} value independent of others. This {{caused}} problems with {{unseen words}}, {{misspellings}}, and languages with large {{inflections}} (variations), where one word has a whole {{range}} of forms {{depending}} on context. Modern systems such as BERT and GPT-4 use more nuanced {{sub-word tokenization}}. In {{expressing}} the meaning of "unhappiness", it might tokenize it as un-, happy, and -ness, which can {{cascade}} into further units {{ad infinitum}}. With a small number of tokens and extras to {{indicate}} links between words, the model can {{parse}} new words from familiar elements.',
+       tr:'Tokenizasyona genel bakış: GPT-4 öncesi eski NLP modelleri tokenları çok daha düz (kaba) bir şekilde ele alır, her kelimeyi anlamsal değeri diğerlerinden bağımsız ayrı bir token olarak görürdü. Bu durum daha önce görülmemiş kelimelerde, yazım hatalarında ve çekimi fazla olan dillerde sorunlara yol açtı. BERT ve GPT-4 gibi modern sistemler ise daha incelikli olan alt-kelime (sub-word) tokenizasyonunu kullanır. Örneğin "unhappiness" kelimesini un-, happy ve -ness parçalarına ayırır; bu yapı sonsuza kadar kademeli birimlere bağlanabilir. Az sayıda token ve bağlantıları gösteren eklerle model yeni kelimeleri bildiği parçalardan ayrıştırabilir.'},
+      {head:'4. Utterances, Coherent Responses & Conclusion',
+       en:'In contrast, the previous passage includes no state-changing {{utterances}} (remarks) at all. GPT-4 has become a high-performing translator because it generates a highly coherent response by building token units in {{intelligible}} order. In conclusion, tokenization is {{essential}} to the design, scaling, and specialization of AI models. It breaks broad information down into {{manageable pieces}}. We {{reviewed}} examples and {{focused on}} critical {{guidelines}}. In the next chapter, we will {{craft}} prompts with a focus on efficiency, giving a lower cost basis at {{scale}} or when maximizing a {{subscription}}.',
+       tr:'Buna karşılık önceki pasaj durum değiştiren hiçbir söylem içermez. GPT-4 token birimlerini anlaşılır bir sırada birleştirerek tutarlı yanıtlar ürettiği için yüksek performanslı bir çevirmen haline gelmiştir. Sonuç olarak tokenizasyon, yapay zekâ modellerinin tasarımı, ölçeklenmesi ve uzmanlaşması için temeldir; geniş bilgiyi yönetilebilir parçalara böler. Örnekleri gözden geçirip kritik yönergelere odaklandık; bir sonraki bölümde büyük ölçekte veya abonelikte maliyeti düşürmek için verimli istemler tasarlayacağız.'}
+    ],
+    compare:[
+      ['Early NLP (Pre-GPT-4)','Kelime bazlı (Blunter / Direct)','Her kelimeyi ayrı token sayar; anlamsal değer diğerlerinden bağımsız','Görülmemiş kelimeler, yazım hataları ve çekimli dillerde sorun yaşar'],
+      ['Modern (BERT, GPT-4)','Alt-kelime (Sub-word Tokenization)','Kelimeyi kök/ek bileşenlere (un-, happy, -ness) ayırır','Esnektir; daha önce görmediği yeni kelimeleri bilinen parçalardan ayrıştırır (parse)'],
+      ['Token & Maliyet','Atomik metin birimi (1 token ≈ 1 byte şakası)','İşlemci yükü (processor load) ve API/abonelik maliyetiyle doğrudan ilişkili','Verimli prompt (efficient prompt) büyük ölçekte maliyeti düşürür']
+    ],
+    exam:{
+      mcq:[
+        {q:'1. In contemporary AI systems (especially NLP), how is the term "token" defined?',opts:['A full paragraph of text','An atomic unit of text','A programming language','A hardware processor'],ans:1,exp:'Sayfa 4: "the term token is used to describe an atomic unit of text."'},
+        {q:'2. Which synonym pair did the instructor give for "constituent"?',opts:['Direct / blunt','Basic, element, part','Variations / forms','Remarks / utterances'],ans:1,exp:'Sayfa 5: "constituent (basic, element, part) parts."'},
+        {q:'3. Why did early NLP models (pre-GPT-4) struggle with certain languages?',opts:['They used sub-word tokenization','They could not read English','They treated every word as a separate token, causing issues with unseen words, misspellings, and inflections','They required too few tokens'],ans:2,exp:'Sayfa 7–8: Eski modeller her kelimeyi ayrı token gördüğü için unseen words, misspellings ve inflections (variations) sorun çıkardı.'},
+        {q:'4. How might a modern model using sub-word tokenization split the word "unhappiness"?',opts:['unhap-piness','un-, happy, and -ness','u-n-h-a-p-p-y','It cannot split it'],ans:1,exp:'Sayfa 10: "it might tokenize it as un-, happy, and -ness."'},
+        {q:'5. What synonym did the instructor give for "utterances"?',opts:['Guidelines','Constraints','Remarks','Insights'],ans:2,exp:'Sayfa 11: "utterances (remarks)".'},
+        {q:'6. What will the next chapter focus on according to the Conclusion?',opts:['Hardware architecture','Crafting prompts with a focus on efficiency','History of NLP','Image generation'],ans:1,exp:'Sayfa 12: "In the next chapter, we will take what we have learned and start to craft prompts with a focus on efficiency."'}
+      ],
+      tf:[
+        {q:'1. Users must always perform tokenization manually before sending text to an LLM.',ans:false,exp:'Yanlış: Sayfa 3: "Tokenization is done as a function of the LLM, so while you do not need to manually perform the process..."'},
+        {q:'2. Models receive small chunks as a stream of tokens rather than as a whole paragraph or sentence.',ans:true,exp:'Doğru: Sayfa 6: "the models receive those small chunks, not as a paragraph or a sentence but as a stream of tokens."'},
+        {q:'3. The instructor paired "analogous" with the synonym "similar".',ans:true,exp:'Doğru: Sayfa 5: "analogous (similar)".'},
+        {q:'4. Early NLP models (pre-GPT-4) used sub-word tokenization like BERT and GPT-4.',ans:false,exp:'Yanlış: Sayfa 7–8: Eski modeller kelime bazlı (blunter) çalışıyordu; sub-word tokenization modern sistemlerde (BERT, GPT-4) kullanılır.'},
+        {q:'5. In the text, "inflections" is explained with the synonym "variations".',ans:true,exp:'Doğru: Sayfa 8: "inflections (variations)".'},
+        {q:'6. Efficient prompts help provide an overall lower cost basis when managing AI systems at scale.',ans:true,exp:'Doğru: Sayfa 12: "Efficient prompts give us an overall lower cost basis when managing AI systems at scale."'}
+      ],
+      classic:[
+        {q:'1. What is tokenization and why do AI models use it? (2–3 cümle İngilizce)',sample:'Tokenization is a linguistic strategy to convert a string of text into smaller atomic units (tokens) and a data structure that a machine can better handle, process, and understand.'},
+        {q:'2. What is the main difference between early NLP models (pre-GPT-4) and modern models (BERT, GPT-4) in tokenization?',sample:'Early NLP models treated every word as a separate token in a blunter way, causing problems with unseen words, misspellings, and inflections. Modern models use sub-word tokenization, breaking words into smaller familiar units so they can flexibly parse novel words.'},
+        {q:'3. Give the "Cheeseburger" or "unhappiness" example from the text to explain how tokens work.',sample:'"Cheeseburger" is made up of "Cheese" and "Burger", each with a distinct meaning. Similarly, "unhappiness" can be tokenized into "un-", "happy", and "-ness" so the model can build meaning from familiar sub-word elements.'},
+        {q:'4. Why does understanding tokens matter for AI cost and subscriptions?',sample:'Tokens tie into processor load and the cost of running AI systems. Understanding them helps craft efficient prompts, giving an overall lower cost basis at scale or maximizing a subscription spend.'},
+        {q:'5. Türkçeye çevir: "Natural language is ingested in the form of text through characters, and these characters or groups of them are immediately processed with tokenization, a linguistic strategy to convert a string of text into a data structure that a machine can better handle."',sample:'Doğal dil, karakterler aracılığıyla metin biçiminde sisteme alınır ve bu karakterler veya karakter grupları, bir metin dizisini makinenin daha iyi işleyebileceği bir veri yapısına dönüştürmeye yönelik dilbilimsel bir strateji olan tokenizasyon ile derhal işlenir.'}
+      ]
+    }
+  }
+];
+
+/* ===================== KALICI DURUM (localStorage — MEVCUT VERİLERİ KORUR) ===================== */
+const KEY='maksut-final-kampi-v1';
+function defaultState(){
+  const grades={}, notes={};
+  COURSES.forEach(c=>{ grades[c.id]={vize:'',exam:'',credit:c.credit,pass:c.pass,target:c.target}; notes[c.id]=''; });
+  return {
+    schemaV:5, grades, notes,
+    taskDone:{}, taskMoved:{}, customTasks:[], taskDeleted:{},
+    log:{},
+    settings:{vizeW:40},
+    sw:{running:false,course:'nyp',startedAt:0,accSec:0,note:'',taskId:''},
+    eng:{mastered:{},customWeeks:[],extraWords:{},quizHistory:[],selectedWeek:'w1'}
+  };
+}
+function loadState(){
+  const d=defaultState();
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(!raw) return d;
+    const s=JSON.parse(raw);
+    const out={...d,...s};
+    out.grades={...d.grades,...(s.grades||{})};
+    COURSES.forEach(c=>{ out.grades[c.id]={...d.grades[c.id],...(out.grades[c.id]||{})}; });
+    out.notes={...d.notes,...(s.notes||{})};
+    out.taskDone=s.taskDone||{};
+    out.taskMoved=s.taskMoved||{};
+    out.customTasks=Array.isArray(s.customTasks)?s.customTasks:[];
+    out.taskDeleted=s.taskDeleted||{};
+    out.log=s.log||{};
+    out.settings={...d.settings,...(s.settings||{})};
+    if(!s.sw && s.activeTimer){
+      out.sw={running:!!s.activeTimer.running,course:s.activeTimer.course||'nyp',startedAt:s.activeTimer.startedAt||0,accSec:s.activeTimer.accSec||0,note:s.activeTimer.note||'',taskId:''};
+    } else {
+      out.sw={...d.sw,...(s.sw||{})};
+    }
+    out.eng={...d.eng,...(s.eng||{})};
+    if(!out.eng.mastered) out.eng.mastered={};
+    if(!Array.isArray(out.eng.customWeeks)) out.eng.customWeeks=[];
+    if(!out.eng.extraWords) out.eng.extraWords={};
+    if(!Array.isArray(out.eng.quizHistory)) out.eng.quizHistory=[];
+    // Eski 14 Ara planından kalma taşınmış tarih varsa yeni 22 Ara planıyla çakışmaması için temizle
+    if((s.schemaV||0)<5){ out.taskMoved={}; }
+    out.schemaV=5;
+    return out;
+  }catch(e){ return d; }
+}
+let S=loadState();
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
+let saveT=null;
+function saveSoon(){ clearTimeout(saveT); saveT=setTimeout(save,350); }
+function hydrateExtraWords(){
+  ENG_WEEKS.forEach(w=>{
+    const ex=S.eng.extraWords[w.id]||[];
+    ex.forEach(item=>{ if(!w.words.some(x=>x.id===item.id)) w.words.push(item); });
+  });
+}
+hydrateExtraWords();
+save();
+
+/* ===================== ÖDEV YÖNETİMİ ===================== */
+function getAllTasks(){
+  const base=BASE_TASKS
+    .filter(t=>!S.taskDeleted[t.id])
+    .map(t=>({...t, date: S.taskMoved[t.id]||t.date}));
+  const custom=(S.customTasks||[]).filter(t=>!S.taskDeleted[t.id]).map(t=>({...t, custom:true, date:S.taskMoved[t.id]||t.date}));
+  return [...base, ...custom];
+}
+function tasksOn(d){ return getAllTasks().filter(t=>t.date===d); }
+function toggleTask(id){
+  if(S.taskDone[id]) delete S.taskDone[id];
+  else { S.taskDone[id]=todayStr(); }
+  save(); render();
+}
+function moveTaskTomorrow(id){
+  const t=getAllTasks().find(x=>x.id===id); if(!t) return;
+  const nx=addDays(t.date,1);
+  S.taskMoved[id]=nx;
+  save(); render();
+  toast(`${fmtShort(nx)} gününe aktarıldı.`);
+}
+function deleteCustomTask(id){
+  if(!confirm('Bu ödevi silmek istediğine emin misin?')) return;
+  S.taskDeleted[id]=true;
+  save(); render();
+  toast('Ödev kaldırıldı.');
+}
+function openAddTaskModal(defaultDate){
+  const d=defaultDate||todayStr();
+  $('#mpanel').innerHTML=`
+    <div class="panel-h"><h3>Yeni Ödev Ekle</h3><button type="button" class="btn xs ghost" onclick="closeModal()">Kapat</button></div>
+    <div class="panel-pad grid">
+      <div class="g2 grid">
+        <div class="field"><label for="nt-date">Tarih</label><input class="inp" type="date" id="nt-date" value="${d}"></div>
+        <div class="field"><label for="nt-course">Ders</label><select class="inp" id="nt-course">${COURSES.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select></div>
+      </div>
+      <div class="g2 grid">
+        <div class="field"><label for="nt-kind">Tür</label><input class="inp" id="nt-kind" value="Ödev / Pratik"></div>
+        <div class="field"><label for="nt-min">Tahmini Süre (dk)</label><input class="inp" type="number" id="nt-min" min="5" max="300" value="30"></div>
+      </div>
+      <div class="field"><label for="nt-title">Ödev Başlığı</label><input class="inp" id="nt-title" placeholder="ör: Ders 74 izle ve VS Code Banka sınıfı yaz"></div>
+      <div class="field"><label for="nt-desc">Detay / Not (opsiyonel)</label><textarea class="inp" id="nt-desc" placeholder="Hocanın verdiği soru numarası veya yapılacak pratik…"></textarea></div>
+      <div style="display:flex;gap:var(--space-xs);justify-content:flex-end">
+        <button type="button" class="btn sm ghost" onclick="closeModal()">İptal</button>
+        <button type="button" class="btn sm primary" onclick="saveNewTask()">Ödevi Ekle</button>
+      </div>
+    </div>`;
+  $('#modal').classList.add('show');
+}
+function saveNewTask(){
+  const title=($('#nt-title').value||'').trim();
+  if(!title){ toast('Ödev başlığı boş olamaz.'); return; }
+  S.customTasks.push({
+    id:'ct_'+Date.now(),
+    date:$('#nt-date').value||todayStr(),
+    c:$('#nt-course').value||'nyp',
+    kind:($('#nt-kind').value||'Ödev').trim(),
+    min:Math.max(5,Math.min(300,Number($('#nt-min').value)||30)),
+    title,
+    desc:($('#nt-desc').value||'').trim()
+  });
+  save(); closeModal(); render(); toast('Yeni ödev programa eklendi.');
+}
+
+/* ===================== ARKA PLANDA ÇALIŞAN KRONOMETRE ===================== */
+function swElapsedSec(){
+  let s=S.sw.accSec||0;
+  if(S.sw.running && S.sw.startedAt) s+=Math.floor((Date.now()-S.sw.startedAt)/1000);
+  return Math.max(0,s);
+}
+function setTimerCourse(cid){
+  if(!CMAP[cid]) return;
+  S.sw.course=cid; save(); updateTimerUI();
+  if(current==='log') render();
+}
+function timerToggle(){
+  if(S.sw.running){
+    S.sw.accSec=swElapsedSec();
+    S.sw.startedAt=0; S.sw.running=false;
+  } else {
+    S.sw.startedAt=Date.now();
+    S.sw.running=true;
+  }
+  save(); updateTimerUI();
+  if(current==='log') render();
+}
+function startTimerForTask(cid, title, taskId){
+  if(S.sw.running && S.sw.course!==cid){
+    if(!confirm(`Şu an ${CMAP[S.sw.course].short} sayacı çalışıyor. Önce kaydedip ${CMAP[cid].short} için yeni sayaç başlatayım mı?`)) return;
+    if(swElapsedSec()>=30) timerSave(true);
+    else { S.sw.running=false; S.sw.startedAt=0; S.sw.accSec=0; }
+  }
+  S.sw.course=cid;
+  S.sw.note=title||'';
+  S.sw.taskId=taskId||'';
+  if(!S.sw.running){ S.sw.startedAt=Date.now(); S.sw.running=true; }
+  save(); updateTimerUI();
+  toast(`${CMAP[cid].short} sayacı başlatıldı.`);
+}
+function timerReset(){
+  if(swElapsedSec()>=60 && !confirm('Kaydedilmemiş süreyi sıfırlamak istediğine emin misin?')) return;
+  S.sw.running=false; S.sw.startedAt=0; S.sw.accSec=0; S.sw.note=''; S.sw.taskId='';
+  save(); updateTimerUI();
+  if(current==='log') render();
+}
+function timerSave(silent){
+  const sec=swElapsedSec();
+  if(sec<30){ toast('Kaydetmek için en az 30 saniye çalışmış olmalısın.'); return; }
+  const mins=Math.max(1, Math.round(sec/60));
+  const now=Date.now();
+  const noteInput=$('#log-note-inp');
+  const note=(noteInput?noteInput.value:S.sw.note||'').trim() || `${CMAP[S.sw.course].short} çalışması`;
+  const cid=S.sw.course;
+  const linkedTask=S.sw.taskId;
+  S.log['sw|'+now]={date:todayStr(),c:cid,min:mins,src:'timer',at:now,sec,note};
+  S.sw.running=false; S.sw.startedAt=0; S.sw.accSec=0; S.sw.note=''; S.sw.taskId='';
+  if(linkedTask && !S.taskDone[linkedTask]) S.taskDone[linkedTask]=todayStr();
+  save(); updateTimerUI();
+  if(!silent) toast(`${fmtMin(mins)} ${CMAP[cid].short} günlüğe kaydedildi.`);
+  render();
+}
+function updateTimerUI(){
+  const sec=swElapsedSec(), txt=fmtHMS(sec), c=CMAP[S.sw.course];
+  const dock=$('#sw-dock');
+  if(dock){
+    dock.classList.toggle('running', S.sw.running);
+    dock.classList.toggle('paused', !S.sw.running && sec>0);
+    $('#sw-state').textContent=S.sw.running?'Aktif':(sec>0?'Duraklatıldı':'Hazır');
+    $('#sw-clock').textContent=txt;
+    $('#sw-btn').textContent=S.sw.running?'Duraklat':(sec>0?'Devam':'Başlat');
+    $('#sw-save').style.display=sec>=30?'inline-flex':'none';
+    const sel=$('#sw-course');
+    if(sel && sel.value!==S.sw.course) sel.value=S.sw.course;
+  }
+  const bc=$('#big-clock');
+  if(bc){
+    bc.textContent=txt;
+    const bs=$('#big-start'); if(bs) bs.textContent=S.sw.running?'Duraklat':(sec>0?'Devam Et':'Çalışmayı Başlat');
+    const bv=$('#big-save'); if(bv) bv.style.display=sec>=30?'inline-flex':'none';
+  }
+  document.title=S.sw.running ? `${txt} ${c.short} — Final Kampı` : 'Final Kampı — Maksut';
+}
+function addManualLog(){
+  const d=$('#man-date').value||todayStr();
+  const c=$('#man-course').value||'nyp';
+  const m=Math.max(1,Math.min(600,Math.round(Number($('#man-min').value)||0)));
+  const note=($('#man-note').value||'').trim()||'Manuel çalışma kaydı';
+  if(!m){ toast('Geçerli bir dakika gir.'); return; }
+  const now=Date.now();
+  S.log['man|'+now]={date:d,c,min:m,src:'manual',at:now,note};
+  save(); render();
+  toast(`${fmtShort(d)} için ${fmtMin(m)} ${CMAP[c].short} eklendi.`);
+}
+function delLog(k){
+  if(!confirm('Bu kayıt silinsin mi?')) return;
+  delete S.log[k]; save(); render();
+}
+
+/* ===================== İSTATİSTİK ===================== */
+function trackedByDay(){
+  const o={};
+  for(const k in S.log){ const e=S.log[k]; if(!e||!CMAP[e.c]||e.src==='chk') continue; o[e.date]=(o[e.date]||0)+e.min; }
+  return o;
+}
+function trackedByCourse(){
+  const o={};
+  for(const k in S.log){ const e=S.log[k]; if(!e||!CMAP[e.c]||e.src==='chk') continue; o[e.c]=(o[e.c]||0)+e.min; }
+  return o;
+}
+function studyStreak(){
+  const by=trackedByDay();
+  const doneDates=new Set(Object.values(S.taskDone).filter(v=>typeof v==='string'));
+  let d=todayStr(), n=0;
+  if(!(by[d]>0 || doneDates.has(d))) d=addDays(d,-1);
+  while(d>=CAMP_START){
+    if(by[d]>0 || doneDates.has(d)){ n++; d=addDays(d,-1); }
+    else break;
+  }
+  return n;
+}
+function updateSideBadges(){
+  const t=todayStr();
+  const td=tasksOn(t), remToday=td.filter(x=>!S.taskDone[x.id]).length;
+  const nypAll=getAllTasks().filter(x=>x.c==='nyp'), nypDone=nypAll.filter(x=>S.taskDone[x.id]).length;
+  const allEngWords=getAllEngWeeks().flatMap(w=>w.words);
+  const engMast=allEngWords.filter(x=>S.eng.mastered[x.id]).length;
+  const b1=$('#nb-today'); if(b1) b1.textContent=remToday?`${remToday}`:'0';
+  const b2=$('#nb-nyp'); if(b2) b2.textContent=`${nypDone}/${nypAll.length}`;
+  const b3=$('#nb-eng'); if(b3) b3.textContent=`${engMast}/${allEngWords.length}`;
+
+  const by=trackedByDay(), totalMin=Object.values(by).reduce((a,b)=>a+b,0);
+  const allT=getAllTasks(), allDone=allT.filter(x=>S.taskDone[x.id]).length;
+  const st=$('#side-stats');
+  if(st){
+    st.innerHTML=`
+      <div class="ss-row"><span>Bugün Sayaç</span><b>${fmtMin(by[t]||0)}</b></div>
+      <div class="ss-row"><span>Toplam Süre</span><b>${fmtMin(totalMin)}</b></div>
+      <div class="ss-row"><span>Ödev İlerlemesi</span><b>${allDone}/${allT.length}</b></div>
+      <div class="ss-row is-accent"><span>Seri</span><b>${studyStreak()}\u00A0gün</b></div>
+    `;
+  }
+}
+
+/* ===================== GÖREV SATIRI BİLEŞENİ ===================== */
+function renderTaskCard(t, opts){
+  const c=CMAP[t.c], done=!!S.taskDone[t.id];
+  const allowMove=!(opts&&opts.noMove);
+  const safeTitle=JSON.stringify(t.title).replace(/"/g,'&quot;');
+  return `<div class="task ${done?'done':''}" style="--c:${c.color}">
+    <button type="button" class="chk ${done?'on':''}" aria-label="Tamamlandı olarak işaretle" aria-pressed="${done}" onclick="toggleTask('${t.id}')">✓</button>
+    <div class="t-bar" aria-hidden="true"></div>
+    <div style="min-width:0">
+      <div class="t-meta">
+        <span class="t-course">${c.short}</span>
+        <span class="t-kind">${esc(t.kind)}</span>
+        ${t.custom?'<span class="pill p-ok">Senin Ödevin</span>':''}
+      </div>
+      <div class="t-title">${esc(t.title)}</div>
+      ${t.desc?`<div class="t-desc">${esc(t.desc)}</div>`:''}
+      <div class="t-actions">
+        ${(t.vids||[]).map(v=>`<a class="btn xs yt" href="${yt(v.id)}" target="_blank" rel="noopener">${esc(v.label)}</a>`).join('')}
+        ${t.action==='english'?`<button type="button" class="btn xs ghost" onclick="go('english')">İngilizce Lab’ı Aç</button>`:''}
+        ${!done?`<button type="button" class="btn xs ghost" onclick="startTimerForTask('${t.c}',${safeTitle},'${t.id}')">Sayacı Başlat</button>`:''}
+        ${allowMove && !done?`<button type="button" class="btn xs ghost" onclick="moveTaskTomorrow('${t.id}')" title="Yetiştiremediysen yarına taşı">Yarına Aktar</button>`:''}
+        ${t.custom?`<button type="button" class="btn xs danger" onclick="deleteCustomTask('${t.id}')">Sil</button>`:''}
+      </div>
+    </div>
+    <div class="t-min">${t.min}\u00A0dk</div>
+  </div>`;
+}
+
+/* ===================== SAYFA 1: BUGÜN VE ÖDEVLER ===================== */
+function renderToday(){
+  const t=todayStr(), ph=phaseOf(t);
+  const list=tasksOn(t);
+  const overdue=getAllTasks().filter(x=>x.date<t && x.date>=CAMP_START && !S.taskDone[x.id]);
+  const doneCnt=list.filter(x=>S.taskDone[x.id]).length;
+  const planMin=sum(list,x=>x.min);
+  const ratio=list.length?(doneCnt/list.length):0;
+  const todayTracked=trackedByDay()[t]||0;
+
+  const tomorrow=addDays(t,1), tomList=tasksOn(tomorrow);
+  const dow=parse(t).getDay();
+  const todayClasses=(t>=CAMP_START && t<='2027-01-15') ? TIMETABLE.filter(x=>x.day===dow) : [];
+
+  return `
+  <section class="day-band">
+    <div>
+      <h2>${fmtLong(t)}</h2>
+      <p>${esc(ph.desc)}</p>
+      <div class="day-band-meta">
+        <span class="pill p-warn">${esc(ph.name)}</span>
+        <span class="pill p-ok measured">${esc(ph.dates)}</span>
+        <span class="pill p-dim measured">${esc(ph.pace)}</span>
+      </div>
+    </div>
+    <div class="day-band-actions">
+      <button type="button" class="btn sm ghost" onclick="openAddTaskModal('${t}')">Bugüne Ödev Ekle</button>
+      <button type="button" class="btn sm primary" onclick="go('plan')">28 Günlük Program</button>
+    </div>
+  </section>
+
+  <div class="grid g-main">
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-h">
+          <h3>Yapılacaklar Listesi <span class="pill ${doneCnt===list.length&&list.length?'p-good':'p-ok'} measured">${doneCnt}/${list.length}</span></h3>
+          <span class="sub">Plan: <b>${fmtMin(planMin)}</b> &nbsp; Sayaç: <b>${fmtMin(todayTracked)}</b></span>
+        </div>
+        <div style="padding:var(--space-sm) var(--space-lg);border-bottom:var(--rule-hair) solid var(--color-rule)">
+          <div class="bar is-accent"><i style="transform:scaleX(${ratio})"></i></div>
+        </div>
+        ${list.length ? `<div class="task-list">${list.map(x=>renderTaskCard(x)).join('')}</div>` : `<div class="empty">${t<CAMP_START ? `Kamp <b>${fmtLong(CAMP_START)}</b> itibarıyla başlıyor. 28 Günlük Program üzerinden ödevlere göz atabilirsin.` : 'Bugün için atanmış ödev yok.'}<div style="margin-top:var(--space-sm)"><button type="button" class="btn sm primary" onclick="openAddTaskModal('${t}')">Ödev Ekle</button></div></div>`}
+      </section>
+
+      ${overdue.length?`
+      <section class="panel" style="border-color:var(--color-accent)">
+        <div class="panel-h">
+          <h3>Önceki Günlerden Kalanlar <span class="pill p-warn measured">${overdue.length}</span></h3>
+          <span class="sub">Tamamla veya bugüne al</span>
+        </div>
+        <div>
+        ${overdue.slice(0,6).map(x=>`
+          <div class="ad-row" style="--c:${CMAP[x.c].color}">
+            <button type="button" class="chk" aria-label="Tamamlandı olarak işaretle" onclick="toggleTask('${x.id}')">✓</button>
+            <div class="ad-t"><span style="color:${CMAP[x.c].color};font-weight:500">${CMAP[x.c].short}</span> ${esc(x.title)} <span class="measured" style="color:var(--color-muted);font-size:var(--text-xs)">(${fmtShort(x.date)})</span></div>
+            <button type="button" class="btn xs ghost" onclick="S.taskMoved['${x.id}']='${t}';save();render();toast('Bugüne taşındı.')">Bugüne Al</button>
+          </div>
+        `).join('')}
+        </div>
+      </section>`:''}
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-h"><h3>Yarının Ödevleri</h3><span class="sub measured">${fmtLong(tomorrow)}</span></div>
+        ${tomList.length ? `<div>${tomList.map(x=>`
+          <div class="ad-row" style="--c:${CMAP[x.c].color}">
+            <div class="ad-t"><span style="color:${CMAP[x.c].color};font-weight:500">${CMAP[x.c].short}</span> ${esc(x.title)}</div>
+            <span class="measured" style="color:var(--color-cool);font-size:var(--text-xs);flex-shrink:0">${x.min}\u00A0dk</span>
+          </div>
+        `).join('')}</div>` : '<div class="empty">Yarın için planlı ödev yok.</div>'}
+      </section>
+
+      <section class="panel">
+        <div class="panel-h"><h3>Bugünkü Okul Dersleri</h3><span class="sub">${t<CAMP_START?'Kamp yarın başlıyor':''}</span></div>
+        <div class="panel-pad" style="display:grid;gap:var(--space-xs)">
+        ${todayClasses.length ? todayClasses.map(e=>`
+          <div class="lesson" style="--c:${CMAP[e.c].color}">
+            <b><span class="measured">${e.start}–${e.end}</span> ${CMAP[e.c].name}</b>
+            <small>${e.room}</small>
+          </div>
+        `).join('') : `<div class="empty" style="padding:var(--space-sm)">${t<CAMP_START?'Program 21 Aralık Pazartesi itibarıyla devreye giriyor.':'Bugün okulda dersin yok.'}</div>`}
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-h"><h3>Hızlı Erişim</h3></div>
+        <div class="panel-pad" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-xs)">
+          <button type="button" class="btn sm ghost" onclick="go('nyp')">NYP Videolar</button>
+          <button type="button" class="btn sm ghost" onclick="go('english')">İngilizce Lab</button>
+          <button type="button" class="btn sm ghost" onclick="go('log')">Çalışma Günlüğü</button>
+          <a class="btn sm yt" href="${PLAYLIST_URL}" target="_blank" rel="noopener">YouTube Listesi</a>
+        </div>
+      </section>
+    </div>
+  </div>`;
+}
+
+/* ===================== SAYFA 2: 27 GÜNLÜK ÖDEV PROGRAMI ===================== */
+let planFilter='all', planPhase='all';
+function renderPlan(){
+  const t=todayStr();
+  const tasks=getAllTasks();
+  const filtered=tasks.filter(x=>{
+    if(planFilter!=='all' && x.c!==planFilter) return false;
+    if(planPhase!=='all' && phaseOf(x.date).id!==planPhase) return false;
+    return true;
+  });
+  const byDate={};
+  filtered.forEach(x=>{ (byDate[x.date]=byDate[x.date]||[]).push(x); });
+  const dates=Object.keys(byDate).sort();
+
+  return `
+  <div class="phase-strip">
+    ${PHASES.map(p=>{
+      const isNow=(t>=p.from && t<=p.to);
+      const isSel=(planPhase===p.id);
+      return `<button type="button" class="p-box ${isNow?'now':''} ${isSel?'selected':''}" onclick="planPhase=planPhase==='${p.id}'?'all':'${p.id}';render()">
+        <b>${esc(p.name)}</b>
+        <span class="measured">${p.dates}</span>
+        <span class="p-pace">${p.pace}</span>
+      </button>`;
+    }).join('')}
+  </div>
+
+  <section class="panel mb">
+    <div class="panel-h">
+      <h3>Derse veya Evreye Göre Filtrele</h3>
+      <button type="button" class="btn sm primary" onclick="openAddTaskModal('${t<CAMP_START?CAMP_START:t}')">Yeni Ödev Ekle</button>
+    </div>
+    <div class="panel-pad">
+      <div class="chips">
+        <button type="button" class="chip ${planFilter==='all'?'on':''}" onclick="planFilter='all';render()">Tümü (${tasks.length})</button>
+        ${COURSES.map(c=>`<button type="button" class="chip ${planFilter===c.id?'on':''}" onclick="planFilter='${c.id}';render()"><span class="c-mark" style="--c:${c.color}" aria-hidden="true"></span>${c.short}</button>`).join('')}
+        ${planPhase!=='all'?`<button type="button" class="chip on" onclick="planPhase='all';render()">Evre Filtresini Kaldır</button>`:''}
+      </div>
+    </div>
+  </section>
+
+  ${dates.length ? dates.map(d=>{
+    const items=byDate[d], dayMin=sum(items,x=>x.min), doneCnt=items.filter(x=>S.taskDone[x.id]).length;
+    const ph=phaseOf(d);
+    return `<section class="agenda-day ${d===t?'is-today':''} ${d<t?'is-past':''}">
+      <div class="ad-head">
+        <div style="display:flex;align-items:center;gap:var(--space-xs);flex-wrap:wrap">
+          <b>${fmtLong(d)}</b>
+          ${d===t?'<span class="pill p-warn">Bugün</span>':''}
+          ${d===CAMP_START && t<CAMP_START?'<span class="pill p-warn">Başlangıç</span>':''}
+          <span class="pill p-dim">${esc(ph.name)}</span>
+          <span class="pill ${doneCnt===items.length?'p-good':'p-ok'} measured">${doneCnt}/${items.length} (${fmtMin(dayMin)})</span>
+        </div>
+        <button type="button" class="btn xs ghost" onclick="openAddTaskModal('${d}')">Ödev Ekle</button>
+      </div>
+      <div>
+      ${items.map(x=>{
+        const c=CMAP[x.c], dn=!!S.taskDone[x.id];
+        return `<div class="ad-row ${dn?'done':''}" style="--c:${c.color}">
+          <button type="button" class="chk ${dn?'on':''}" aria-label="Tamamlandı olarak işaretle" aria-pressed="${dn}" onclick="toggleTask('${x.id}')">✓</button>
+          <div class="ad-t">
+            <span style="color:${c.color};font-weight:500;margin-right:var(--space-xs)">${c.short}</span>
+            <span>${esc(x.title)}</span>
+            ${x.desc?`<div style="font-size:var(--text-xs);color:var(--color-muted);margin-top:var(--space-3xs)">${esc(x.desc)}</div>`:''}
+          </div>
+          <div style="display:flex;gap:var(--space-xs);flex-wrap:wrap;align-items:center;flex-shrink:0">
+            ${(x.vids||[]).map(v=>`<a class="btn xs yt" href="${yt(v.id)}" target="_blank" rel="noopener">Ders ${v.n}</a>`).join('')}
+            <span class="measured" style="font-size:var(--text-xs);color:var(--color-cool);min-width:44px;text-align:right">${x.min}\u00A0dk</span>
+          </div>
+        </div>`;
+      }).join('')}
+      </div>
+    </section>`;
+  }).join('') : '<div class="panel empty">Bu filtrede ödev bulunamadı.</div>'}`;
+}
+
+/* ===================== SAYFA 3: NYP C++ VİDEO VE VS CODE ===================== */
+let nypTab='roadmap';
+function copyCode(idx){
+  const code=NYP_CHEAT[idx].code;
+  navigator.clipboard.writeText(code).then(()=>toast('C++ şablonu panoya kopyalandı.')).catch(()=>toast('Kopyalama için metni seçebilirsin.'));
+}
+function renderNyp(){
+  const nypTasks=getAllTasks().filter(x=>x.c==='nyp').sort((a,b)=>a.date.localeCompare(b.date));
+  const done=nypTasks.filter(x=>S.taskDone[x.id]).length;
+  const pct=nypTasks.length?Math.round(done/nypTasks.length*100):0;
+
+  return `
+  <section class="day-band">
+    <div>
+      <h2>Fehmi Uyar (Ders 72–98), Harran PDF ve VS Code</h2>
+      <p>Her video çiftinden sonra verilen sınıfı VS Code içinde kendin yaz. Pointer hatırlatması: <a style="color:var(--color-cool);text-decoration:underline" href="${yt('D0n7dyZ0fcM')}" target="_blank" rel="noopener">Ders 65</a> ve <a style="color:var(--color-cool);text-decoration:underline" href="${yt('XrkcXAILozg')}" target="_blank" rel="noopener">Ders 71</a>.</p>
+      <div class="day-band-meta">
+        <span class="pill p-dim">Bağıl Ders</span>
+        <span class="pill p-ok measured">${done}/${nypTasks.length} görev (%${pct})</span>
+      </div>
+    </div>
+    <div class="day-band-actions">
+      <a class="btn sm yt" href="${PLAYLIST_URL}" target="_blank" rel="noopener">Tüm Oynatma Listesi</a>
+      <button type="button" class="btn sm primary" onclick="startTimerForTask('nyp','NYP Video + VS Code','')">NYP Sayacı Başlat</button>
+    </div>
+  </section>
+
+  <div class="subtabs" role="tablist">
+    <button type="button" role="tab" aria-selected="${nypTab==='roadmap'}" class="subtab ${nypTab==='roadmap'?'on':''}" onclick="nypTab='roadmap';render()">Video ve VS Code Haritası (${nypTasks.length})</button>
+    <button type="button" role="tab" aria-selected="${nypTab==='cheat'}" class="subtab ${nypTab==='cheat'?'on':''}" onclick="nypTab='cheat';render()">Hızlı C++ Kod Şablonları</button>
+  </div>
+
+  ${nypTab==='roadmap' ? `
+    <section class="panel">
+      <div class="panel-h"><h3>Tarih Sırasına Göre Tüm NYP Ödevlerin</h3><span class="sub measured">İlerleme: %${pct}</span></div>
+      <div class="task-list">
+      ${nypTasks.map(x=>`
+        <div style="border-top:var(--rule-hair) solid var(--color-rule)">
+          <div class="measured" style="font-size:var(--text-xs);color:var(--color-muted);padding:var(--space-xs) var(--space-lg);background:var(--color-paper-3)">${fmtLong(x.date)}</div>
+          ${renderTaskCard(x,{noMove:false})}
+        </div>
+      `).join('')}
+      </div>
+    </section>
+  ` : `
+    <div class="grid g2">
+      ${NYP_CHEAT.map((c,i)=>`
+        <section class="panel">
+          <div class="panel-h"><h3>${esc(c.title)}</h3><button type="button" class="btn xs ghost" onclick="copyCode(${i})">Kopyala</button></div>
+          <pre class="code-pre">${esc(c.code)}</pre>
+        </section>
+      `).join('')}
+    </div>
+  `}`;
+}
+
+/* ===================== SAYFA 4: İNGİLİZCE LAB ===================== */
+function getAllEngWeeks(){ return [...ENG_WEEKS, ...(S.eng.customWeeks||[])]; }
+let engTab='cards', engFilter='all', fcIdx=0, fcFlipped=false, quizState=null;
+let examAns={mcq:{},tf:{},classicShow:{}};
+function getActiveWeek(){ const all=getAllEngWeeks(); return all.find(w=>w.id===S.eng.selectedWeek)||all[0]; }
+function filteredWords(w){
+  let list=w.words;
+  if(engFilter==='todo') list=list.filter(x=>!S.eng.mastered[x.id]);
+  if(engFilter==='priority') list=list.filter(x=>x.tag==='underline'||x.tag==='syn'||x.tag==='highlight');
+  return list;
+}
+function setEngWeek(id){ S.eng.selectedWeek=id; fcIdx=0; fcFlipped=false; quizState=null; save(); render(); }
+function setEngTab(t){ engTab=t; if(t==='quiz'&&!quizState) startEngQuiz(); render(); }
+function setEngFilter(f){ engFilter=f; fcIdx=0; fcFlipped=false; render(); }
+function toggleMaster(id){ if(S.eng.mastered[id]) delete S.eng.mastered[id]; else S.eng.mastered[id]=true; save(); render(); }
+function fcMove(d){ const list=filteredWords(getActiveWeek()); if(!list.length) return; fcIdx=(fcIdx+d+list.length)%list.length; fcFlipped=false; render(); }
+function fcMarkAndNext(know){
+  const list=filteredWords(getActiveWeek()); if(!list.length) return;
+  const cur=list[fcIdx%list.length];
+  if(know){ S.eng.mastered[cur.id]=true; } else delete S.eng.mastered[cur.id];
+  save(); fcFlipped=false;
+  const nextList=filteredWords(getActiveWeek());
+  if(nextList.length) fcIdx=(know&&engFilter==='todo')?(fcIdx%nextList.length):((fcIdx+1)%nextList.length);
+  render();
+}
+function startEngQuiz(onlyPriority){
+  const w=getActiveWeek();
+  let pool=onlyPriority?w.words.filter(x=>x.tag==='underline'||x.tag==='syn'||x.tag==='highlight'):[...w.words];
+  if(pool.length<4) pool=[...w.words];
+  for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+  const picked=pool.slice(0,Math.min(10,pool.length));
+  const qs=picked.map((word,idx)=>{
+    const askSyn=(word.syn && idx%3===0);
+    const dist=w.words.filter(x=>x.id!==word.id).sort(()=>Math.random()-0.5).slice(0,3);
+    const opts=[word,...dist].sort(()=>Math.random()-0.5).map(x=>({id:x.id,text:askSyn?(x.syn?`${x.syn} (${x.tr})`:x.tr):x.tr}));
+    return {word,opts,chosen:null,prompt:askSyn?`Hocanın eş anlamlı verdiği “${esc(word.en)}” kelimesinin anlamı hangisidir?`:`Metindeki işaretli “${esc(word.en)}” ifadesinin Türkçe karşılığı hangisidir?`};
+  });
+  quizState={qs,idx:0,score:0,done:false}; render();
+}
+function answerQuiz(optId){
+  if(!quizState||quizState.done) return;
+  const q=quizState.qs[quizState.idx]; if(q.chosen) return;
+  q.chosen=optId;
+  if(optId===q.word.id){ quizState.score++; S.eng.mastered[q.word.id]=true; } else delete S.eng.mastered[q.word.id];
+  save(); render();
+}
+function nextQuizQ(){
+  if(!quizState) return;
+  if(quizState.idx+1>=quizState.qs.length){
+    quizState.done=true;
+    S.eng.quizHistory.unshift({date:todayStr(),week:getActiveWeek().id,score:quizState.score,total:quizState.qs.length});
+    S.eng.quizHistory=S.eng.quizHistory.slice(0,20);
+    save();
+  } else quizState.idx++;
+  render();
+}
+function showWordTip(wid){
+  const w=getActiveWeek(), obj=w.words.find(x=>x.id===wid); if(!obj) return;
+  toast(`<b>${esc(obj.en)}</b>: ${esc(obj.tr)}${obj.syn?'<br><span style="color:var(--color-cool)">Eş anlam: '+esc(obj.syn)+'</span>':''}`);
+}
+function renderPassageText(w,raw){
+  const map=Object.fromEntries(w.words.map(x=>[x.en.toLowerCase(),x]));
+  return esc(raw).replace(/\{\{([^}]+)\}\}/g,(_,key)=>{
+    const k=key.toLowerCase();
+    const obj=map[k]||w.words.find(x=>x.en.toLowerCase().includes(k));
+    const tip=obj?`${obj.tr}${obj.syn?' ('+obj.syn+')':''}`:'';
+    return `<span class="hl-word" tabindex="0" role="button" title="${esc(tip)}" onclick="showWordTip('${obj?obj.id:''}')">${esc(key)}</span>`;
+  });
+}
+function openAddWordModal(){
+  const w=getActiveWeek();
+  $('#mpanel').innerHTML=`
+    <div class="panel-h"><h3>Yeni Hafta veya Kelime Ekle</h3><button type="button" class="btn xs ghost" onclick="closeModal()">Kapat</button></div>
+    <div class="panel-pad grid">
+      <div>
+        <div style="font-weight:500;font-size:var(--text-sm);margin-bottom:var(--space-sm)">Seçili Haftaya (${esc(w.title)}) Kelime Ekle</div>
+        <div class="grid g2 mb">
+          <div class="field"><label for="aw-en">İngilizce</label><input class="inp" id="aw-en" placeholder="ör: token"></div>
+          <div class="field"><label for="aw-tr">Türkçe</label><input class="inp" id="aw-tr" placeholder="ör: metin birimi"></div>
+        </div>
+        <div class="grid g2 mb">
+          <div class="field"><label for="aw-syn">Eş Anlamlı</label><input class="inp" id="aw-syn" placeholder="varsa"></div>
+          <div class="field"><label for="aw-tag">Etiket</label><select class="inp" id="aw-tag"><option value="underline">Altı Çizili</option><option value="syn">Eş Anlamlı</option><option value="red">Kırmızı</option><option value="highlight">Vurgulu</option></select></div>
+        </div>
+        <div class="field mb"><label for="aw-ctx">Örnek Cümle</label><input class="inp" id="aw-ctx" placeholder="Metindeki cümle…"></div>
+        <button type="button" class="btn sm primary" onclick="saveNewWord()">Kelimeyi Ekle</button>
+      </div>
+      <div style="border-top:var(--rule-hair) solid var(--color-rule);padding-top:var(--space-md)">
+        <div style="font-weight:500;font-size:var(--text-sm);margin-bottom:var(--space-sm)">Yeni Hafta Oluştur</div>
+        <div class="grid g2 mb">
+          <div class="field"><label for="nw-title">Başlık</label><input class="inp" id="nw-title" placeholder="Hafta 2: Tokens"></div>
+          <div class="field"><label for="nw-sum">Özet</label><input class="inp" id="nw-sum" placeholder="Konu özeti"></div>
+        </div>
+        <button type="button" class="btn sm ghost" onclick="saveNewWeek()">Hafta Oluştur</button>
+      </div>
+    </div>`;
+  $('#modal').classList.add('show');
+}
+function saveNewWord(){
+  const en=($('#aw-en').value||'').trim(), tr=($('#aw-tr').value||'').trim();
+  if(!en||!tr){ toast('İngilizce ve Türkçe alanları zorunludur.'); return; }
+  const w=getActiveWeek();
+  const obj={id:'cw_'+Date.now(),en,tr,syn:($('#aw-syn').value||'').trim(),tag:$('#aw-tag').value,ctx:($('#aw-ctx').value||'').trim()};
+  w.words.push(obj);
+  (S.eng.extraWords[w.id]=S.eng.extraWords[w.id]||[]).push(obj);
+  save(); closeModal(); render(); toast(`${esc(en)} eklendi.`);
+}
+function saveNewWeek(){
+  const title=($('#nw-title').value||'').trim(); if(!title){ toast('Başlık gir.'); return; }
+  const id='cw_wk_'+Date.now();
+  S.eng.customWeeks.push({id,title,date:fmtShort(todayStr()),summary:($('#nw-sum').value||'').trim()||'Yeni ders kelimeleri.',words:[],passages:[],compare:[],exam:{mcq:[],tf:[],classic:[]}});
+  S.eng.selectedWeek=id; save(); closeModal(); render(); toast(`${esc(title)} oluşturuldu.`);
+}
+
+function renderEnglish(){
+  const weeks=getAllEngWeeks(), w=getActiveWeek();
+  const mast=w.words.filter(x=>S.eng.mastered[x.id]).length;
+  const pct=w.words.length?Math.round(mast/w.words.length*100):0;
+  const tagLbl={underline:'Altı Çizili',syn:'Eş Anlamlı',highlight:'Vurgulu',red:'Kırmızı'};
+  const tagCls={underline:'p-warn',syn:'p-ok',highlight:'p-dim',red:'p-bad'};
+
+  let head=`
+  <section class="day-band">
+    <div>
+      <h2>${esc(w.title)}</h2>
+      <p>${esc(w.summary)}</p>
+      <div class="day-band-meta">
+        <span class="pill p-dim">Mesleki Yabancı Dil I (6 Kredi)</span>
+        <span class="pill p-warn measured">Ezber: ${mast}/${w.words.length} (%${pct})</span>
+      </div>
+    </div>
+    <div class="day-band-actions">
+      <select class="inp" aria-label="Hafta seçimi" style="width:auto;min-width:210px" onchange="setEngWeek(this.value)">${weeks.map(x=>`<option value="${x.id}" ${x.id===w.id?'selected':''}>${esc(x.title)} (${x.words.length})</option>`).join('')}</select>
+      <button type="button" class="btn sm ghost" onclick="openAddWordModal()">Hafta / Kelime</button>
+      <button type="button" class="btn sm primary" onclick="startTimerForTask('myd',${JSON.stringify('İngilizce: '+w.title).replace(/"/g,'&quot;')},'')">Sayaç Başlat</button>
+    </div>
+  </section>
+
+  <div class="subtabs" role="tablist">
+    <button type="button" role="tab" aria-selected="${engTab==='cards'}" class="subtab ${engTab==='cards'?'on':''}" onclick="setEngTab('cards')">Kelime Kartları (${w.words.length})</button>
+    <button type="button" role="tab" aria-selected="${engTab==='quiz'}" class="subtab ${engTab==='quiz'?'on':''}" onclick="setEngTab('quiz')">10 Soruluk Test</button>
+    <button type="button" role="tab" aria-selected="${engTab==='reading'}" class="subtab ${engTab==='reading'?'on':''}" onclick="setEngTab('reading')">Metin ve Çeviri</button>
+    <button type="button" role="tab" aria-selected="${engTab==='exam'}" class="subtab ${engTab==='exam'?'on':''}" onclick="setEngTab('exam')">Sınav Provası</button>
+    <button type="button" role="tab" aria-selected="${engTab==='strategy'}" class="subtab ${engTab==='strategy'?'on':''}" onclick="setEngTab('strategy')">Sınav Taktikleri</button>
+  </div>`;
+
+  let body='';
+  if(engTab==='cards'){
+    const list=filteredWords(w), cur=list.length?list[fcIdx%list.length]:null;
+    body=`
+    <section class="panel mb">
+      <div class="panel-h">
+        <h3>Flashcard Çalışması</h3>
+        <div class="chips">
+          <button type="button" class="chip ${engFilter==='all'?'on':''}" onclick="setEngFilter('all')">Tümü (${w.words.length})</button>
+          <button type="button" class="chip ${engFilter==='todo'?'on':''}" onclick="setEngFilter('todo')">Kalanlar (${w.words.length-mast})</button>
+          <button type="button" class="chip ${engFilter==='priority'?'on':''}" onclick="setEngFilter('priority')">Altı Çizili ve Eş Anlamlı</button>
+        </div>
+      </div>
+      <div class="panel-pad">
+      ${cur?`
+        <div class="flash-card" tabindex="0" role="button" onclick="fcFlipped=!fcFlipped;render()">
+          <span class="pill ${tagCls[cur.tag]||'p-dim'} measured">${tagLbl[cur.tag]||'Kelime'} ${(fcIdx%list.length)+1}/${list.length}</span>
+          <div class="flash-word">${esc(cur.en)}</div>
+          ${fcFlipped?`<div class="flash-tr">${esc(cur.tr)}</div>${cur.syn?`<div class="flash-syn">Eş anlam: ${esc(cur.syn)}</div>`:''}${cur.ctx?`<div class="flash-ctx">“${esc(cur.ctx)}”</div>`:''}`:`<div style="font-size:var(--text-sm);color:var(--color-muted);margin-top:var(--space-xs)">Anlamını ve metin cümlesini görmek için karta tıkla</div>`}
+        </div>
+        <div style="display:flex;gap:var(--space-xs);justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn sm ghost" onclick="fcMove(-1)">Önceki</button>
+          <button type="button" class="btn sm danger" onclick="fcMarkAndNext(false)">Tekrar Et</button>
+          <button type="button" class="btn sm good" onclick="fcMarkAndNext(true)">Ezberledim</button>
+          <button type="button" class="btn sm ghost" onclick="fcMove(1)">Sonraki</button>
+        </div>
+      `:'<div class="empty">Bu filtredeki tüm kelimeleri ezberledin. 10 soruluk testi çözebilirsin.</div>'}
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-h"><h3>Tüm İşaretli Kelimeler</h3><span class="sub">Ezberledikçe işaretle</span></div>
+      <div class="vgrid">
+        ${list.map(x=>{const ok=!!S.eng.mastered[x.id]; return `<div class="vcard ${ok?'mast':''}">
+          <div style="display:flex;justify-content:space-between;gap:var(--space-xs);align-items:flex-start">
+            <div><div style="font-weight:500;font-size:var(--text-base)">${esc(x.en)}</div><div style="font-size:var(--text-sm);color:var(--color-accent)">${esc(x.tr)}</div></div>
+            <button type="button" class="chk ${ok?'on':''}" aria-label="Ezberlendi" aria-pressed="${ok}" onclick="toggleMaster('${x.id}')">✓</button>
+          </div>
+          ${x.syn?`<div style="font-size:var(--text-xs);color:var(--color-cool)">Eş anlam: ${esc(x.syn)}</div>`:''}
+          <div><span class="pill ${tagCls[x.tag]||'p-dim'}">${tagLbl[x.tag]||'Kelime'}</span></div>
+          ${x.ctx?`<div style="font-size:var(--text-xs);color:var(--color-muted);line-height:1.45">${esc(x.ctx)}</div>`:''}
+        </div>`;}).join('')}
+      </div>
+    </section>`;
+  } else if(engTab==='quiz'){
+    if(!quizState) startEngQuiz();
+    const qs=quizState;
+    if(!qs||!qs.qs.length) body='<div class="panel empty">Test için en az 4 kelime gerekli.</div>';
+    else if(qs.done){
+      const hist=(S.eng.quizHistory||[]).slice(0,6);
+      body=`<section class="panel panel-pad" style="text-align:center">
+        <div class="reading">${qs.score}/${qs.qs.length}</div>
+        <h3 style="font-size:var(--text-xl);margin:var(--space-sm) 0">Test Tamamlandı</h3>
+        <p style="color:var(--color-muted);max-width:48ch;margin:0 auto var(--space-md);font-size:var(--text-sm)">${qs.score>=8?'Sınavdaki 10 kelime sorusu şimdiden hazır durumda.':'Yanlış yaptığın kelimeler Kalanlar listesine alındı; kısa bir tekrar sonrası yeni tur atabilirsin.'}</p>
+        <div style="display:flex;gap:var(--space-xs);justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn sm primary" onclick="startEngQuiz(false)">Yeni 10 Soru (Tümü)</button>
+          <button type="button" class="btn sm ghost" onclick="startEngQuiz(true)">Altı Çizili ve Eş Anlamlı</button>
+        </div>
+        ${hist.length?`<div style="margin-top:var(--space-md);display:flex;gap:var(--space-xs);justify-content:center;flex-wrap:wrap">${hist.map(h=>`<span class="pill p-dim measured">${fmtShort(h.date)} ${h.score}/${h.total}</span>`).join('')}</div>`:''}
+      </section>`;
+    } else {
+      const q=qs.qs[qs.idx];
+      body=`<section class="panel panel-pad" style="max-width:680px;margin:0 auto">
+        <div style="display:flex;justify-content:space-between;margin-bottom:var(--space-sm)"><span class="pill p-warn measured">Soru ${qs.idx+1}/${qs.qs.length}</span><span class="pill p-good measured">Doğru: ${qs.score}</span></div>
+        <div class="bar is-accent mb"><i style="transform:scaleX(${qs.idx/qs.qs.length})"></i></div>
+        <div style="font-size:var(--text-lg);font-weight:500;margin-bottom:var(--space-sm)">${q.prompt}</div>
+        ${q.word.ctx?`<div style="font-size:var(--text-sm);color:var(--color-muted);padding:var(--space-sm);border-radius:var(--radius-pill);background:var(--color-paper-3);margin-bottom:var(--space-sm)">“${esc(q.word.ctx)}”</div>`:''}
+        ${q.opts.map(o=>{let cls='';if(q.chosen){if(o.id===q.word.id)cls='correct';else if(o.id===q.chosen)cls='wrong';} return `<button type="button" class="qopt ${cls}" onclick="answerQuiz('${o.id}')">${esc(o.text)}</button>`;}).join('')}
+        ${q.chosen?`<div style="margin-top:var(--space-md);display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap">
+          <div style="font-size:var(--text-sm);color:${q.chosen===q.word.id?'var(--color-ok)':'var(--color-bad)'}">${q.chosen===q.word.id?'Doğru cevap.':'Doğrusu: '+esc(q.word.tr)}</div>
+          <button type="button" class="btn sm primary" onclick="nextQuizQ()">${qs.idx+1>=qs.qs.length?'Sonucu Gör':'Sonraki Soru'}</button>
+        </div>`:''}
+      </section>`;
+    }
+  } else if(engTab==='reading'){
+    body=`<section class="panel mb">
+      <div class="panel-h"><h3>Sınav Metni ve Tıkla-Anlam Gör</h3><span class="sub">Vurgulu kelimelere tıkla</span></div>
+      ${w.passages.length?w.passages.map((p,i)=>`<div class="passage-block">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-xs);margin-bottom:var(--space-xs);flex-wrap:wrap">
+          <b style="color:var(--color-cool);font-size:var(--text-sm);font-weight:500">${esc(p.head)}</b>
+          <button type="button" class="btn xs ghost" onclick="document.getElementById('ptr-${i}').classList.toggle('show')">Çeviriyi Aç / Kapat</button>
+        </div>
+        <div>${renderPassageText(w,p.en)}</div>
+        <div class="passage-tr" id="ptr-${i}">${esc(p.tr)}</div>
+      </div>`).join(''):'<div class="empty">Bu hafta için okuma metni yok.</div>'}
+    </section>
+    ${w.compare&&w.compare.length?`<section class="panel">
+      <div class="panel-h"><h3>7 Prompt Türü Karşılaştırma Tablosu</h3></div>
+      <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Tür</th><th>Türkçe</th><th>Anahtar Özellikler</th><th>Kullanım</th></tr></thead>
+      <tbody>${w.compare.map(r=>`<tr><td><b style="color:var(--color-accent);font-weight:500">${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td style="color:var(--color-muted)">${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>
+    </section>`:''}`;
+  } else if(engTab==='exam'){
+    const ex=w.exam||{mcq:[],tf:[],classic:[]};
+    body=`
+    <section class="panel mb">
+      <div class="panel-h"><h3>Çoktan Seçmeli (6 Soru)</h3></div>
+      ${ex.mcq.map((m,i)=>{const ch=examAns.mcq[i]; return `<div class="qbox"><div style="font-weight:500;font-size:var(--text-sm)">${esc(m.q)}</div>
+        ${m.opts.map((op,oi)=>{let cls='';if(ch!==undefined){if(oi===m.ans)cls='correct';else if(oi===ch)cls='wrong';} return `<button type="button" class="qopt ${cls}" onclick="examAns.mcq[${i}]=${oi};render()">${String.fromCharCode(65+oi)}) ${esc(op)}</button>`;}).join('')}
+        ${ch!==undefined?`<div style="margin-top:var(--space-xs);font-size:var(--text-xs);color:${ch===m.ans?'var(--color-ok)':'var(--color-bad)'}">${esc(m.exp)}</div>`:''}</div>`;}).join('')||'<div class="empty">Soru yok.</div>'}
+    </section>
+    <section class="panel mb">
+      <div class="panel-h"><h3>Doğru / Yanlış (6 Soru)</h3></div>
+      ${ex.tf.map((t,i)=>{const ch=examAns.tf[i]; return `<div class="qbox"><div style="font-weight:500;font-size:var(--text-sm);margin-bottom:var(--space-xs)">${esc(t.q)}</div>
+        <div style="display:flex;gap:var(--space-xs)">
+          <button type="button" class="btn xs ${ch===true?(t.ans===true?'good':'danger'):'ghost'}" onclick="examAns.tf[${i}]=true;render()">True</button>
+          <button type="button" class="btn xs ${ch===false?(t.ans===false?'good':'danger'):'ghost'}" onclick="examAns.tf[${i}]=false;render()">False</button>
+        </div>
+        ${ch!==undefined?`<div style="margin-top:var(--space-xs);font-size:var(--text-xs);color:${ch===t.ans?'var(--color-ok)':'var(--color-bad)'}">${esc(t.exp)}</div>`:''}</div>`;}).join('')||'<div class="empty">Soru yok.</div>'}
+    </section>
+    <section class="panel">
+      <div class="panel-h"><h3>Klasik ve Çeviri (5 Soru)</h3></div>
+      ${ex.classic.map((c,i)=>`<div class="qbox"><div style="font-weight:500;font-size:var(--text-sm);margin-bottom:var(--space-xs)">${esc(c.q)}</div>
+        <textarea class="inp mb" style="min-height:66px" aria-label="Klasik soru cevabı" placeholder="Kendi cevabını dene…"></textarea>
+        <button type="button" class="btn xs ghost" onclick="examAns.classicShow[${i}]=!examAns.classicShow[${i}];render()">${examAns.classicShow[i]?'Örnek Cevabı Gizle':'Örnek Cevabı Gör'}</button>
+        ${examAns.classicShow[i]?`<div class="passage-tr show"><b>Örnek:</b> ${esc(c.sample)}</div>`:''}</div>`).join('')||'<div class="empty">Soru yok.</div>'}
+    </section>`;
+  } else {
+    body=`<section class="panel"><div class="panel-h"><h3>Mesleki Yabancı Dil (6 Kredi) Sınav Taktikleri</h3></div>
+      <ul class="explain">
+        <li><b>1. Parantez İçi Eş Anlamlılar (Hafta 1):</b> <code>concise (short, brief)</code>, <code>curate (compile)</code>, <code>substantial (large, sizeable)</code>, <code>brevity (shortness)</code>, <code>discursive (free, broad)</code>, <code>engage (involve)</code>, <code>coherent (comprehensible)</code>, <code>seek (look for, search for)</code>.</li>
+        <li><b>2. Parantez İçi Eş Anlamlılar (Hafta 2):</b> <code>sketches (outline, plan, draw)</code>, <code>illustrates (shows, prove, point out)</code>, <code>convey (bear, give, suggest)</code>, <code>insight (understanding)</code>, <code>contemporary (present, ongoing, current)</code>, <code>constituent (basic, element, part)</code>, <code>analogous (similar)</code>, <code>blunter (direct)</code>, <code>inflections (variations)</code>, <code>utterances (remarks)</code>.</li>
+        <li><b>2. Önce Soru, Sonra Tarama (Scanning):</b> 1.5–2 sayfalık metni baştan sona çevirmeye çalışma. Sorudaki anahtar kelimeyi (JPG, firewall, binary, static) metinde bulup sadece o cümle ve etrafını oku.</li>
+        <li><b>3. Zıtlık Bağlaçları:</b> <b>While</b> ve <b>In contrast to</b> geçen cümlelerde iki kavramı yer değiştirip tuzak D/Y sorusu sorarlar.</li>
+        <li><b>4. Klasik Soruda Kısa ve Net:</b> Metindeki ilgili cümleden 2 temiz cümle uyarlamak uzun ve hatalı cümlelerden yüksek puan getirir.</li>
+        <li><b>5. Günde 15–20 Dakika Yeter:</b> Yeni PDF gelince ilk 2 gün 15’er kelime ezberle, 3. gün 10 soruluk testte 9/10 yap, 4. gün metni oku ve D/Y çöz.</li>
+      </ul>
+    </section>`;
+  }
+  return head+body;
+}
+
+/* ===================== SAYFA 5: ÇALIŞMA GÜNLÜĞÜ VE SAYAÇ ===================== */
+function renderLog(){
+  const today=todayStr(), sec=swElapsedSec();
+  const byDay=trackedByDay(), byCourse=trackedByCourse();
+  const totalMin=Object.values(byDay).reduce((a,b)=>a+b,0);
+  const maxC=Math.max(30,...COURSES.map(c=>byCourse[c.id]||0));
+
+  const days14=[]; let max14=30;
+  for(let i=-13;i<=0;i++){
+    const d=addDays(today,i), m=byDay[d]||0;
+    if(m>max14) max14=m;
+    days14.push({d,m,lbl:d.slice(8,10)+'.'+d.slice(5,7),isT:d===today});
+  }
+
+  const heatDays=[];
+  for(let i=0;i<CAMP_DAYS;i++){ const d=addDays(CAMP_START,i); heatDays.push({d,m:byDay[d]||0}); }
+
+  const entries=Object.entries(S.log)
+    .filter(([,e])=>e && e.src!=='chk' && CMAP[e.c])
+    .sort((a,b)=>b[1].date.localeCompare(a[1].date) || (b[1].at||0)-(a[1].at||0));
+  const grouped={};
+  entries.forEach(([k,e])=>{ (grouped[e.date]=grouped[e.date]||[]).push([k,e]); });
+  const gDates=Object.keys(grouped).sort((a,b)=>b.localeCompare(a));
+
+  return `
+  <div class="grid g2">
+    <section class="panel big-clock-card">
+      <span class="pill ${S.sw.running?'p-warn':'p-dim'}">${S.sw.running?'Arka Planda Aktif Sayıyor':'Serbest Çalışma Sayacı'}</span>
+      <div class="reading" id="big-clock" style="margin:var(--space-md) 0">${fmtHMS(sec)}</div>
+      <div style="width:100%;max-width:380px;display:grid;gap:var(--space-xs);margin-bottom:var(--space-md)">
+        <select class="inp" aria-label="Çalışılan ders" onchange="setTimerCourse(this.value)">${COURSES.map(c=>`<option value="${c.id}" ${S.sw.course===c.id?'selected':''}>${c.name}</option>`).join('')}</select>
+        <input class="inp" id="log-note-inp" aria-label="Oturum notu" placeholder="Bu oturumda ne çalışıyorsun? (ör: Ders 72–73 ve VS Code)" value="${esc(S.sw.note||'')}" oninput="S.sw.note=this.value;saveSoon()">
+      </div>
+      <div style="display:flex;gap:var(--space-xs);flex-wrap:wrap;justify-content:center">
+        <button type="button" class="btn primary" id="big-start" onclick="timerToggle()">${S.sw.running?'Duraklat':(sec>0?'Devam Et':'Çalışmayı Başlat')}</button>
+        <button type="button" class="btn good" id="big-save" style="display:${sec>=30?'inline-flex':'none'}" onclick="timerSave()">Bitir ve Kaydet</button>
+        <button type="button" class="btn ghost" onclick="timerReset()">Sıfırla</button>
+      </div>
+      <div style="font-size:var(--text-xs);color:var(--color-muted);margin-top:var(--space-md)">YouTube veya VS Code’a geçsen, tarayıcıyı kapatıp açsan bile süre kaybetmez.</div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-h"><h3>Manuel Çalışma Ekle</h3><span class="sub">Sayacı unutursan</span></div>
+        <div class="panel-pad">
+          <div class="grid g3 mb">
+            <div class="field"><label for="man-date">Tarih</label><input class="inp" type="date" id="man-date" value="${today}"></div>
+            <div class="field"><label for="man-course">Ders</label><select class="inp" id="man-course">${COURSES.map(c=>`<option value="${c.id}" ${S.sw.course===c.id?'selected':''}>${c.short}</option>`).join('')}</select></div>
+            <div class="field"><label for="man-min">Dakika</label><input class="inp" type="number" id="man-min" min="1" max="600" value="30"></div>
+          </div>
+          <div style="display:flex;gap:var(--space-xs)">
+            <input class="inp" id="man-note" aria-label="Manuel kayıt notu" placeholder="Not (ör: Telefondan 20 kelime çalıştım)">
+            <button type="button" class="btn sm primary" onclick="addManualLog()">Ekle</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-h"><h3>Ders Bazında Toplam Süre</h3><span class="sub measured">Toplam: <b>${fmtMin(totalMin)}</b></span></div>
+        <div class="panel-pad" style="display:grid;gap:var(--space-xs)">
+        ${COURSES.map(c=>`<div style="display:grid;grid-template-columns:88px minmax(0,1fr) 68px;gap:var(--space-sm);align-items:center;font-size:var(--text-sm)">
+          <span style="display:flex;align-items:center;gap:var(--space-xs)"><span class="c-mark" style="--c:${c.color}" aria-hidden="true"></span>${c.short}</span>
+          <div class="bar"><i style="transform:scaleX(${(byCourse[c.id]||0)/maxC});background:${c.color}"></i></div>
+          <span class="measured" style="text-align:right;color:var(--color-muted);font-size:var(--text-xs)">${fmtMin(byCourse[c.id]||0)}</span>
+        </div>`).join('')}
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="grid g2 mt">
+    <section class="panel">
+      <div class="panel-h"><h3>Son 14 Günlük Çalışma</h3><span class="sub">dakika / gün</span></div>
+      <div class="log-chart">
+        ${days14.map(x=>{const h=x.m?Math.max(8,Math.round(x.m/max14*100)):4; return `<div class="lc-col" title="${fmtLong(x.d)}: ${fmtMin(x.m)}"><div class="lc-v">${x.m?x.m:''}</div><div class="lc-b ${x.m?'':'z'} ${x.isT?'is-today':''}" style="height:${h}%"></div><div class="lc-d" style="${x.isT?'color:var(--color-accent)':''}">${x.lbl}</div></div>`;}).join('')}
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-h"><h3>28 Günlük Kamp Haritası</h3><span class="sub measured">21 Ara – 17 Oca</span></div>
+      <div class="heat">
+        ${heatDays.map(x=>{const l=x.m===0?'':x.m<45?'l1':x.m<100?'l2':x.m<180?'l3':'l4'; return `<div class="hc ${l} ${x.d===today?'today':''}" title="${fmtLong(x.d)}: ${x.m?fmtMin(x.m):'kayıt yok'}"></div>`;}).join('')}
+      </div>
+    </section>
+  </div>
+
+  <section class="panel mt">
+    <div class="panel-h"><h3>Gün Gün Çalışma Kayıtları</h3><span class="sub measured">${entries.length} oturum</span></div>
+    ${gDates.length?gDates.map(d=>{
+      const rows=grouped[d], tot=sum(rows,([,e])=>e.min);
+      return `<div class="day-grp">
+        <div class="day-grp-h"><b>${fmtLong(d)}</b><span class="pill p-good measured">Toplam ${fmtMin(tot)}</span></div>
+        ${rows.map(([k,e])=>{
+          const c=CMAP[e.c], tm=e.at?new Date(e.at):null, hm=tm?`${pad(tm.getHours())}:${pad(tm.getMinutes())}`:'';
+          return `<div class="dg-row" style="--c:${c.color}">
+            <span class="pill p-dim">${e.src==='manual'?'Manuel':'Sayaç'}</span>
+            <b style="min-width:74px;font-weight:500">${c.short}</b>
+            <span style="flex:1;color:var(--color-ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.note)}</span>
+            <span class="measured" style="color:var(--color-dim);font-size:var(--text-xs)">${hm}</span>
+            <b class="measured" style="font-weight:500">${fmtMin(e.min)}</b>
+            <button type="button" class="btn xs danger" onclick="delLog('${k}')">Sil</button>
+          </div>`;
+        }).join('')}
+      </div>`;
+    }).join(''):'<div class="empty">Henüz kayıt yok. Üstteki bardan Başlat deyip ilk çalışmanı kaydedebilirsin.</div>'}
+  </section>`;
+}
+
+/* ===================== SAYFA 6: DERSLER, NOTLAR, TAKVİM VE YEDEK ===================== */
+let courseTab='grades';
+function needInfo(cid){
+  const g=S.grades[cid]; if(g.vize==='') return null;
+  const vw=S.settings.vizeW/100, fw=1-vw;
+  const calc=a=>Math.max(0,Math.ceil((a-(+g.vize)*vw)/fw));
+  return {pass:calc(+g.pass),target:calc(+g.target)};
+}
+function setG(cid,f,v){
+  v=String(v).trim();
+  if(f==='exam'){ S.grades[cid].exam=v; save(); render(); toast('Sınav tarihi kaydedildi.'); return; }
+  if(v===''){ if(f==='vize'){ S.grades[cid].vize=''; save(); render(); } return; }
+  let n=Math.max(f==='credit'?1:0,Math.min(f==='credit'?30:100,Math.round(Number(v)||0)));
+  S.grades[cid][f]=f==='vize'?String(n):n; save(); render();
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`final-kampi-yedek-${todayStr()}.json`; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500); toast('Yedek indirildi.');
+}
+function importData(file){
+  if(!file) return; const r=new FileReader();
+  r.onload=()=>{ try{ const d=JSON.parse(r.result); localStorage.setItem(KEY,JSON.stringify(d)); S=loadState(); hydrateExtraWords(); render(); toast('Yedek yüklendi.'); }catch(e){ toast('Geçersiz dosya.'); } };
+  r.readAsText(file);
+}
+function resetAll(){ if(!confirm('Tüm ödev tikleri, çalışma günlüğü, kelime ezberleri ve notlar sıfırlansın mı?')) return; localStorage.removeItem(KEY); S=defaultState(); save(); render(); toast('Tüm veriler sıfırlandı.'); }
+
+function renderCourses(){
+  const dow=new Date().getDay();
+  let head=`<div class="subtabs" role="tablist">
+    <button type="button" role="tab" aria-selected="${courseTab==='grades'}" class="subtab ${courseTab==='grades'?'on':''}" onclick="courseTab='grades';render()">Vize / Final Hesaplayıcı</button>
+    <button type="button" role="tab" aria-selected="${courseTab==='timetable'}" class="subtab ${courseTab==='timetable'?'on':''}" onclick="courseTab='timetable';render()">Haftalık Okul Programı</button>
+    <button type="button" role="tab" aria-selected="${courseTab==='backup'}" class="subtab ${courseTab==='backup'?'on':''}" onclick="courseTab='backup';render()">Yedekleme ve Ayarlar</button>
+  </div>`;
+
+  if(courseTab==='grades'){
+    let wSum=0, wCr=0;
+    COURSES.forEach(c=>{ const g=S.grades[c.id]; if(g.vize!==''){ wSum+=(+g.vize)*(+g.credit||1); wCr+=(+g.credit||1); } });
+    const avg=wCr?(wSum/wCr).toFixed(1):'—';
+    return head+`
+    <section class="panel panel-pad mb" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);flex-wrap:wrap">
+      <div><h3 style="font-size:var(--text-base)">Vize Notlarını ve Final Tarihlerini Gir</h3><p style="font-size:var(--text-sm);color:var(--color-muted);margin-top:var(--space-3xs)">Geçmek ve hedef notun için finalde kaç alman gerektiğini otomatik hesaplar.</p></div>
+      <div style="display:flex;gap:var(--space-md);align-items:center">
+        <div class="field"><label for="vize-w">Vize %</label><input class="inp measured" id="vize-w" type="number" min="10" max="90" value="${S.settings.vizeW}" onchange="S.settings.vizeW=Math.max(10,Math.min(90,+this.value||40));save();render()" style="width:76px"></div>
+        <div><div style="font-size:var(--text-xs);color:var(--color-muted)">Ağırlıklı Vize Ort.</div><div class="measured" style="font-size:var(--text-2xl);color:var(--color-cool)">${avg}</div></div>
+      </div>
+    </section>
+    <div class="cgrid">${COURSES.map(c=>{
+      const g=S.grades[c.id], n=needInfo(c.id);
+      return `<section class="panel ccard" style="--c:${c.color}">
+        <div><div class="measured" style="font-size:var(--text-xs);color:var(--color-muted)">${c.code} (${g.credit} Kredi)</div><div style="font-weight:500;font-size:var(--text-base);margin-top:var(--space-3xs)">${c.name}</div><div style="font-size:var(--text-xs);color:var(--color-muted)">${c.teacher}</div></div>
+        <div class="grid g2">
+          <div class="field"><label for="vz-${c.id}">Vize Notu</label><input class="inp measured" id="vz-${c.id}" type="number" min="0" max="100" placeholder="—" value="${g.vize}" onchange="setG('${c.id}','vize',this.value)"></div>
+          <div class="field"><label for="ex-${c.id}">Final Tarihi</label><input class="inp" id="ex-${c.id}" type="datetime-local" value="${g.exam}" onchange="setG('${c.id}','exam',this.value)"></div>
+        </div>
+        <div class="stat-pair">
+          <div class="stat-cell"><div class="stat-cell-l">Geçmek (${g.pass}) için</div><div class="stat-cell-v" style="color:${n&&n.pass>70?'var(--color-bad)':'var(--color-ok)'}">${n?(n.pass>100?'Ulaşılamaz':n.pass):'—'}</div></div>
+          <div class="stat-cell"><div class="stat-cell-l">Hedef (${g.target}) için</div><div class="stat-cell-v" style="color:var(--color-cool)">${n?(n.target>100?'Ulaşılamaz':n.target):'—'}</div></div>
+        </div>
+        <textarea class="inp" style="min-height:64px" aria-label="${c.name} ders notları" placeholder="Ders notların ve hocanın ipuçları…" oninput="S.notes['${c.id}']=this.value;saveSoon()">${esc(S.notes[c.id]||'')}</textarea>
+      </section>`;
+    }).join('')}</div>`;
+  }
+  if(courseTab==='timetable'){
+    const toM=hm=>{const [h,m]=hm.split(':').map(Number);return h*60+m;};
+    let tt=`<section class="panel"><div style="overflow-x:auto"><div class="tt"><div class="th">Saat</div>${['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'].map((n,i)=>`<div class="th ${dow===i+1?'now':''}">${n}</div>`).join('')}`;
+    [8,9,10,11,12,13,14,15,16].forEach(hr=>{
+      if(hr===12){ tt+=`<div class="tm">12:00</div><div class="lunch">Öğle Arası</div>`; return; }
+      tt+=`<div class="tm">${pad(hr)}:00</div>`;
+      for(let d=1;d<=5;d++){
+        const its=TIMETABLE.filter(e=>e.day===d && toM(e.start)<=hr*60 && toM(e.end)>hr*60);
+        tt+=`<div class="cell">${its.map(e=>`<div class="lesson" style="--c:${CMAP[e.c].color}"><b>${CMAP[e.c].short}</b><small>${e.room}</small></div>`).join('')}</div>`;
+      }
+    });
+    return head+tt+`</div></div></section>`;
+  }
+  return head+`<section class="panel" style="max-width:560px">
+    <div class="panel-h"><h3>Yedekleme ve Sıfırlama</h3></div>
+    <div class="panel-pad">
+      <p style="font-size:var(--text-sm);color:var(--color-muted);margin-bottom:var(--space-md)">Tüm ödevlerin, çalışma günlüğün, İngilizce kelime ezberlerin ve notların bu tarayıcıda kalıcı olarak saklanır.</p>
+      <div style="display:flex;gap:var(--space-xs);flex-wrap:wrap">
+        <button type="button" class="btn sm ghost" onclick="exportData()">Yedeği İndir (.json)</button>
+        <label class="btn sm ghost" tabindex="0">Yedekten Yükle<input type="file" accept=".json,application/json" hidden onchange="importData(this.files[0])"></label>
+        <button type="button" class="btn sm danger" onclick="resetAll()">Her Şeyi Sıfırla</button>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ===================== MODAL, TOAST VE YÖNLENDİRME ===================== */
+function closeModal(){ $('#modal').classList.remove('show'); }
+function toast(msg){
+  const el=document.createElement('div'); el.className='toast'; el.innerHTML=msg; $('#toasts').appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; setTimeout(()=>el.remove(),240); },3000);
+}
+const PAGES={
+  today:{t:'Bugün ve Ödevler',r:renderToday},
+  plan:{t:'28 Günlük Ödev Programı',r:renderPlan},
+  nyp:{t:'NYP C++ ve Video',r:renderNyp},
+  english:{t:'İngilizce Lab',r:renderEnglish},
+  log:{t:'Çalışma Günlüğü',r:renderLog},
+  courses:{t:'Dersler, Notlar ve Takvim',r:renderCourses}
+};
+const ORDER=Object.keys(PAGES);
+let current='today';
+function go(p){
+  if(!PAGES[p]) p='today';
+  current=p;
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  if(location.hash!=='#'+p) history.replaceState(null,'','#'+p);
+  render(); window.scrollTo({top:0});
+}
+function render(){
+  $('#page-title').textContent=PAGES[current].t;
+  $('#view').innerHTML=PAGES[current].r();
+  updateSideBadges(); updateTimerUI(); updateFinalCountdown();
+}
+function updateFinalCountdown(){
+  const ms=Math.max(0,FINAL_START.getTime()-Date.now());
+  const d=Math.floor(ms/86400000), h=Math.floor(ms/3600000)%24, m=Math.floor(ms/60000)%60;
+  const el=$('#top-final');
+  if(el) el.innerHTML=ms>0?`Finallere <b>${d}g ${pad(h)}s ${pad(m)}dk</b>`:'<b>Final Dönemi</b>';
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ updateTimerUI(); updateFinalCountdown(); } });
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ closeModal(); return; }
+  if(e.target.closest&&e.target.closest('input,textarea,select')) return;
+  if($('#modal').classList.contains('show')) return;
+  const idx=['1','2','3','4','5','6'].indexOf(e.key);
+  if(idx>=0){ go(ORDER[idx]); return; }
+  if(e.code==='Space'){ e.preventDefault(); timerToggle(); }
+});
+
+function init(){
+  $('#sw-course').innerHTML=COURSES.map(c=>`<option value="${c.id}" ${S.sw.course===c.id?'selected':''}>${c.short}</option>`).join('');
+  document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+  const h=location.hash.slice(1);
+  go(PAGES[h]?h:'today');
+  setInterval(()=>{ updateTimerUI(); updateFinalCountdown(); },1000);
+  if(S.sw.running) toast(`Arka plandaki ${CMAP[S.sw.course].short} sayacı devam ediyor (${fmtHMS(swElapsedSec())}).`);
+}
+init();
+</script>
+</body>
+</html>
